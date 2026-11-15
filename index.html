@@ -56,66 +56,131 @@
                 </section>
                 
                 <!-- 2. Course Information Section -->
-                <section id="courses" class="card-section section-courses">
-                    <h2><i class="fas fa-chalkboard-teacher"></i> Course Information</h2>
-                    <p class="section-subtitle">Enrolled academic courses and credit breakdown for this semester.</p>
-                    <div class="table-wrapper">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Course Code</th>
-                                    <th>Course Name</th>
-                                    <th>Credit Hours</th>
-                                    <th>Semester</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><span class="code-pill">CS301</span></td>
-                                    <td>Advanced Java Programming (AJP)</td>
-                                    <td>3</td>
-                                    <td><span class="sem-tag">First</span></td>
-                                </tr>
-                                <tr>
-                                    <td><span class="code-pill">CS302</span></td>
-                                    <td>Advanced Database Systems (ADBMS)</td>
-                                    <td>3</td>
-                                    <td><span class="sem-tag">First</span></td>
-                                </tr>
-                                <tr>
-                                    <td><span class="code-pill">CO303</span></td>
-                                    <td>Operating Systems</td>
-                                    <td>3</td>
-                                    <td><span class="sem-tag">First</span></td>
-                                </tr>
-                                <tr>
-                                    <td><span class="code-pill">CO304</span></td>
-                                    <td>Software Engineering</td>
-                                    <td>4</td>
-                                    <td><span class="sem-tag">First</span></td>
-                                </tr>
-                                <tr>
-                                    <td><span class="code-pill">CO305</span></td>
-                                    <td>Internet Programming</td>
-                                    <td>3</td>
-                                    <td><span class="sem-tag">First</span></td>
-                                </tr>
-                                <tr>
-                                    <td><span class="code-pill">CO306</span></td>
-                                    <td>Formal Language & Automata</td>
-                                    <td>3</td>
-                                    <td><span class="sem-tag">First</span></td>
-                                </tr>
-                            </tbody>
-                            <tfoot>
-                                <tr>
-                                    <td colspan="2">Total Credit Hours</td>
-                                    <td colspan="2">19 Credits</td>
-                                </tr>
-                            </tfoot>
-                        </table>
-                    </div>
-                </section>
+<section id="courses" class="card-section section-courses">
+    <h2><i class="fas fa-chalkboard-teacher"></i> Course Information</h2>
+    <p class="section-subtitle">Enrolled academic courses and credit breakdown for this semester.</p>
+    
+    <!-- ለኮምፒውተር የሚሆን ሰንጠረዥ -->
+    <div class="table-wrapper desktop-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course Name</th>
+                    <th>Credit Hours</th>
+                    <th>Semester</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="code-pill">CS301</span></td>
+                    <td>Advanced Java Programming (AJP)</td>
+                    <td>3</td>
+                    <td><span class="sem-tag">First</span></td>
+                </tr>
+                <tr>
+                    <td><span class="code-pill">CS302</span></td>
+                    <td>Advanced Database Systems (ADBMS)</td>
+                    <td>3</td>
+                    <td><span class="sem-tag">First</span></td>
+                </tr>
+                <tr>
+                    <td><span class="code-pill">CO303</span></td>
+                    <td>Operating Systems</td>
+                    <td>3</td>
+                    <td><span class="sem-tag">First</span></td>
+                </tr>
+                <tr>
+                    <td><span class="code-pill">CO304</span></td>
+                    <td>Software Engineering</td>
+                    <td>4</td>
+                    <td><span class="sem-tag">First</span></td>
+                </tr>
+                <tr>
+                    <td><span class="code-pill">CO305</span></td>
+                    <td>Internet Programming</td>
+                    <td>3</td>
+                    <td><span class="sem-tag">First</span></td>
+                </tr>
+                <tr>
+                    <td><span class="code-pill">CO306</span></td>
+                    <td>Formal Language & Automata</td>
+                    <td>3</td>
+                    <td><span class="sem-tag">First</span></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="2">Total Credit Hours</td>
+                    <td colspan="2">19 Credits</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <!-- ለስልክ እና ታብሌት የሚሆኑ የሚያምሩ የኮርስ ካርዶች (በሞባይል ሰንጠረዡ ተደብቆ ይህ ይመጣል) -->
+    <div class="mobile-courses-grid">
+        <div class="course-mobile-card">
+            <div class="course-card-header">
+                <span class="code-pill">CS301</span>
+                <span class="sem-tag">First Sem</span>
+            </div>
+            <h3>Advanced Java Programming (AJP)</h3>
+            <p><i class="fas fa-clock"></i> Credit Hours: <strong>3 Credits</strong></p>
+        </div>
+
+        <div class="course-mobile-card">
+            <div class="course-card-header">
+                <span class="code-pill">CS302</span>
+                <span class="sem-tag">First Sem</span>
+            </div>
+            <h3>Advanced Database Systems (ADBMS)</h3>
+            <p><i class="fas fa-clock"></i> Credit Hours: <strong>3 Credits</strong></p>
+        </div>
+
+        <div class="course-mobile-card">
+            <div class="course-card-header">
+                <span class="code-pill">CO303</span>
+                <span class="sem-tag">First Sem</span>
+            </div>
+            <h3>Operating Systems</h3>
+            <p><i class="fas fa-clock"></i> Credit Hours: <strong>3 Credits</strong></p>
+        </div>
+
+        <div class="course-mobile-card">
+            <div class="course-card-header">
+                <span class="code-pill">CO304</span>
+                <span class="sem-tag">First Sem</span>
+            </div>
+            <h3>Software Engineering</h3>
+            <p><i class="fas fa-clock"></i> Credit Hours: <strong>4 Credits</strong></p>
+        </div>
+
+        <div class="course-mobile-card">
+            <div class="course-card-header">
+                <span class="code-pill">CO305</span>
+                <span class="sem-tag">First Sem</span>
+            </div>
+            <h3>Internet Programming</h3>
+            <p><i class="fas fa-clock"></i> Credit Hours: <strong>3 Credits</strong></p>
+        </div>
+
+        <div class="course-mobile-card">
+            <div class="course-card-header">
+                <span class="code-pill">CO306</span>
+                <span class="sem-tag">First Sem</span>
+            </div>
+            <h3>Formal Language & Automata</h3>
+            <p><i class="fas fa-clock"></i> Credit Hours: <strong>3 Credits</strong></p>
+        </div>
+
+        <div class="course-total-box">
+            <span>Total Enrolled Credits:</span>
+            <strong>19 Credits</strong>
+        </div>
+    </div>
+</section>
+
                 
                 <!-- 3. Reading Materials Section -->
                 <section id="materials" class="card-section section-materials">
