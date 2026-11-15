@@ -10,163 +10,166 @@
 </head>
 
 <body>
-    <div class="dashboard-container">
-        
-        <!-- ቋሚ እና ጠባብ የጎን ሜኑ (Rigid Compact Sidebar) -->
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <h2>🎓 Academic Portal</h2>
-            </div>
-
-            <nav>
-                <ul>
-                    <li><a href="#profile" onclick="showSection('profile', this)" class="active-link"><i class="fas fa-user-graduate"></i> <span>Profile</span></a></li>
-                    <li><a href="#courses" onclick="showSection('courses', this)"><i class="fas fa-book-open"></i> <span>Courses</span></a></li>
-                    <li><a href="#materials" onclick="showSection('materials', this)"><i class="fas fa-layer-group"></i> <span>Materials</span></a></li>
-                    <li><a href="#contact" onclick="showSection('contact', this)"><i class="fas fa-envelope"></i> <span>Contact</span></a></li>
-                </ul>
-            </nav>
-        </aside>
-
-        <!-- ዋናው የገጽ ክፍል (Welcome ከላይ ቁጭ ይላል) -->
-        <main class="main-content">
+    <div class="page-wrapper">
+        <div class="dashboard-container">
             
-            <header class="welcome-header">
-                <div class="header-text">
-                    <h1>Welcome, Abenezer Eshetu</h1>
-                    <p>Your Academic Information & Learning Resources in One Place</p>
+            <!-- ቋሚ የጎን ሜኑ (Sidebar) -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>🎓 Academic Portal</h2>
                 </div>
-                <div class="header-badge">
-                    <span><i class="fas fa-award"></i> 3rd Year CS</span>
-                </div>
-            </header>
 
-            <!-- 1. Student Profile Section (Blue Theme) -->
-            <section id="profile" class="card-section section-profile">
-                <h2><i class="fas fa-id-card"></i> Student Profile</h2>
-                <div class="profile-info">
-                    <h3>Personal & Academic Details</h3>
-                    <p><strong>Student ID:</strong> <span class="badge-id">0123/25</span></p>
-                    <p><strong>Full Name:</strong> Abenezer Eshetu</p>
-                    <p><strong>Department:</strong> Computer Science</p>
-                    <p><strong>Academic Year:</strong> Third Year</p>
-                    <p><strong>College:</strong> Admas University</p>
-                </div>
-            </section>
-            
-            <!-- 2. Course Information Section (Indigo/Violet Theme) -->
-            <section id="courses" class="card-section section-courses">
-                <h2><i class="fas fa-chalkboard-teacher"></i> Course Information</h2>
-                <p class="section-subtitle">Enrolled academic courses and credit breakdown for this semester.</p>
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Course Code</th>
-                                <th>Course Name</th>
-                                <th>Credit Hours</th>
-                                <th>Semester</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><span class="code-pill">CS301</span></td>
-                                <td>Advanced Java Programming (AJP)</td>
-                                <td>3</td>
-                                <td><span class="sem-tag">First</span></td>
-                            </tr>
-                            <tr>
-                                <td><span class="code-pill">CS302</span></td>
-                                <td>Advanced Database Systems (ADBMS)</td>
-                                <td>3</td>
-                                <td><span class="sem-tag">First</span></td>
-                            </tr>
-                            <tr>
-                                <td><span class="code-pill">CO303</span></td>
-                                <td>Operating Systems</td>
-                                <td>3</td>
-                                <td><span class="sem-tag">First</span></td>
-                            </tr>
-                            <tr>
-                                <td><span class="code-pill">CO304</span></td>
-                                <td>Software Engineering</td>
-                                <td>4</td>
-                                <td><span class="sem-tag">First</span></td>
-                            </tr>
-                            <tr>
-                                <td><span class="code-pill">CO305</span></td>
-                                <td>Internet Programming</td>
-                                <td>3</td>
-                                <td><span class="sem-tag">First</span></td>
-                            </tr>
-                            <tr>
-                                <td><span class="code-pill">CO306</span></td>
-                                <td>Formal Language & Automata</td>
-                                <td>3</td>
-                                <td><span class="sem-tag">First</span></td>
-                            </tr>
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                                <td colspan="2">Total Credit Hours</td>
-                                <td colspan="2">19 Credits</td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </div>
-            </section>
-            
-            <!-- 3. Reading Materials Section (Teal/Emerald Theme) -->
-            <section id="materials" class="card-section section-materials">
-                <h2><i class="fas fa-book-reader"></i> Reading Materials & Resources</h2>
-                <p class="section-subtitle">Curated external libraries and learning platforms to support your studies.</p>
+                <nav>
+                    <ul>
+                        <li><a href="#profile" onclick="showSection('profile', this)" class="active-link"><i class="fas fa-user-graduate"></i> <span>Profile</span></a></li>
+                        <li><a href="#courses" onclick="showSection('courses', this)"><i class="fas fa-book-open"></i> <span>Courses</span></a></li>
+                        <li><a href="#materials" onclick="showSection('materials', this)"><i class="fas fa-layer-group"></i> <span>Materials</span></a></li>
+                        <li><a href="#contact" onclick="showSection('contact', this)"><i class="fas fa-envelope"></i> <span>Contact</span></a></li>
+                    </ul>
+                </nav>
+            </aside>
 
-                <div class="materials-list">
-                    <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" class="material-card card-blue">
-                        <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
-                        <h3>Google Scholar</h3>
-                        <p>Search across a wide variety of academic research and peer-reviewed articles.</p>
-                    </a>
+            <!-- ዋናው የገጽ ክፍል -->
+            <main class="main-content">
+                
+                <header class="welcome-header">
+                    <div class="header-text">
+                        <h1>Welcome, Abenezer Eshetu</h1>
+                        <p>Your Academic Information & Learning Resources in One Place</p>
+                    </div>
+                    <div class="header-badge">
+                        <span><i class="fas fa-award"></i> 3rd Year CS</span>
+                    </div>
+                </header>
 
-                    <a href="https://openstax.org/" target="_blank" rel="noopener noreferrer" class="material-card card-green">
-                        <div class="card-icon"><i class="fas fa-book"></i></div>
-                        <h3>OpenStax</h3>
-                        <p>Access free, peer-reviewed, openly licensed college textbooks.</p>
-                    </a>
+                <!-- 1. Student Profile Section -->
+                <section id="profile" class="card-section section-profile">
+                    <h2><i class="fas fa-id-card"></i> Student Profile</h2>
+                    <div class="profile-info">
+                        <h3>Personal & Academic Details</h3>
+                        <p><strong>Student ID:</strong> <span class="badge-id">0123/25</span></p>
+                        <p><strong>Full Name:</strong> Abenezer Eshetu</p>
+                        <p><strong>Department:</strong> Computer Science</p>
+                        <p><strong>Academic Year:</strong> Third Year</p>
+                        <p><strong>College:</strong> Admas University</p>
+                    </div>
+                </section>
+                
+                <!-- 2. Course Information Section -->
+                <section id="courses" class="card-section section-courses">
+                    <h2><i class="fas fa-chalkboard-teacher"></i> Course Information</h2>
+                    <p class="section-subtitle">Enrolled academic courses and credit breakdown for this semester.</p>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Course Name</th>
+                                    <th>Credit Hours</th>
+                                    <th>Semester</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="code-pill">CS301</span></td>
+                                    <td>Advanced Java Programming (AJP)</td>
+                                    <td>3</td>
+                                    <td><span class="sem-tag">First</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-pill">CS302</span></td>
+                                    <td>Advanced Database Systems (ADBMS)</td>
+                                    <td>3</td>
+                                    <td><span class="sem-tag">First</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-pill">CO303</span></td>
+                                    <td>Operating Systems</td>
+                                    <td>3</td>
+                                    <td><span class="sem-tag">First</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-pill">CO304</span></td>
+                                    <td>Software Engineering</td>
+                                    <td>4</td>
+                                    <td><span class="sem-tag">First</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-pill">CO305</span></td>
+                                    <td>Internet Programming</td>
+                                    <td>3</td>
+                                    <td><span class="sem-tag">First</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-pill">CO306</span></td>
+                                    <td>Formal Language & Automata</td>
+                                    <td>3</td>
+                                    <td><span class="sem-tag">First</span></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="2">Total Credit Hours</td>
+                                    <td colspan="2">19 Credits</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- 3. Reading Materials Section -->
+                <section id="materials" class="card-section section-materials">
+                    <h2><i class="fas fa-book-reader"></i> Reading Materials & Resources</h2>
+                    <p class="section-subtitle">Curated external libraries and learning platforms to support your studies.</p>
 
-                    <a href="https://doaj.org/" target="_blank" rel="noopener noreferrer" class="material-card card-purple">
-                        <div class="card-icon"><i class="fas fa-newspaper"></i></div>
-                        <h3>DOAJ</h3>
-                        <p>Directory of Open Access Journals covering all scientific disciplines.</p>
-                    </a>
+                    <div class="materials-list">
+                        <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" class="material-card card-blue">
+                            <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <h3>Google Scholar</h3>
+                            <p>Search across a wide variety of academic research and peer-reviewed articles.</p>
+                        </a>
 
-                    <a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer" class="material-card card-amber">
-                        <div class="card-icon"><i class="fas fa-code"></i></div>
-                        <h3>W3Schools</h3>
-                        <p>Interactive web development and programming tutorials with references.</p>
-                    </a>
-                </div>
-            </section>
+                        <a href="https://openstax.org/" target="_blank" rel="noopener noreferrer" class="material-card card-green">
+                            <div class="card-icon"><i class="fas fa-book"></i></div>
+                            <h3>OpenStax</h3>
+                            <p>Access free, peer-reviewed, openly licensed college textbooks.</p>
+                        </a>
 
-            <!-- 4. Contact Section (Warm Amber/Cyan Theme) -->
-            <section id="contact" class="card-section section-contact">
-                <h2><i class="fas fa-paper-plane"></i> Contact Information</h2>
-                <div class="contact-box">
-                    <p>If you have any academic inquiries, project collaborations, or questions, feel free to reach out directly via email.</p>
-                    <div class="contact-info">
-                        <a href="mailto:fassilandualem1@gmail.com">
-                            <i class="fas fa-envelope-open-text"></i> fassilandualem1@gmail.com
+                        <a href="https://doaj.org/" target="_blank" rel="noopener noreferrer" class="material-card card-purple">
+                            <div class="card-icon"><i class="fas fa-newspaper"></i></div>
+                            <h3>DOAJ</h3>
+                            <p>Directory of Open Access Journals covering all scientific disciplines.</p>
+                        </a>
+
+                        <a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer" class="material-card card-amber">
+                            <div class="card-icon"><i class="fas fa-code"></i></div>
+                            <h3>W3Schools</h3>
+                            <p>Interactive web development and programming tutorials with references.</p>
                         </a>
                     </div>
-                </div>
-            </section>
-            
-            <!-- Website Footer -->
-            <footer>
-                <p>&copy; 2026 Student Academic Portal. All rights reserved.</p>
-                <p>Designed for academic information and learning resources.</p>
-            </footer>
-        </main>
+                </section>
+
+                <!-- 4. Contact Section (የኢሜይል አይከን የተስተካከለ) -->
+                <section id="contact" class="card-section section-contact">
+                    <h2><i class="fas fa-envelope"></i> Contact Information</h2>
+                    <div class="contact-box">
+                        <p>If you have any academic inquiries, project collaborations, or questions, feel free to reach out directly via email.</p>
+                        <div class="contact-info">
+                            <a href="mailto:fassilandualem1@gmail.com">
+                                <i class="fas fa-envelope-open-text"></i> fassilandualem1@gmail.com
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- ሙሉ ገጹን የሚይዝ ግርጌ (Full-Width Footer ከሁለቱም ክፍሎች ስር ግጥም የሚል) -->
+        <footer class="full-footer">
+            <p>&copy; 2026 Student Academic Portal. All rights reserved.</p>
+            <p>Designed for academic information and learning resources.</p>
+        </footer>
     </div>
 
     <script>
