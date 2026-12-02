@@ -1,260 +1,557 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <title>Student Academic Portal</title>
+
+    <title>Student Academic Portal | Abenezer Eshetu</title>
+
+
 </head>
 
 <body>
+    <!--main page-wrapper-->
     <div class="page-wrapper">
+
+        <!-- its contain sidebar menu and main page in parallel-->
         <div class="dashboard-container">
-            
-            <!-- ቋሚ የጎን ሜኑ (Sidebar) -->
+
+
             <aside class="sidebar">
-                <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <i class="fa fas-Univrsity"></i>
                     <h2>🎓 Academic Portal</h2>
+                    <span>Admas University</span>
                 </div>
 
-                <nav>
+                <!--hayperlink menu -->
+                <nav class="sidebar-nav">
                     <ul>
-                        <li><a href="#profile" onclick="showSection('profile', this)" class="active-link"><i class="fas fa-user-graduate"></i> <span>Profile</span></a></li>
-                        <li><a href="#courses" onclick="showSection('courses', this)"><i class="fas fa-book-open"></i> <span>Courses</span></a></li>
-                        <li><a href="#materials" onclick="showSection('materials', this)"><i class="fas fa-layer-group"></i> <span>Materials</span></a></li>
-                        <li><a href="#contact" onclick="showSection('contact', this)"><i class="fas fa-envelope"></i> <span>Contact</span></a></li>
+                        <li><a href="#profile"><i class="fas fa-user-graduate"></i>Student Profile</a></li>
+                        <li><a href="#courses"><i class="fas fa-book-open"></i>Course Information</a></li>
+                        <li><a href="#materials"><i class="fas fa-layer-group"></i>Reading Materials</a></li>
+                        <li><a href="#contact"><i class="fas fa-envelope"></i>Contact &amp; Support</a></li>
                     </ul>
                 </nav>
             </aside>
 
-            <!-- ዋናው የገጽ ክፍል -->
+            <!--main content area-->
             <main class="main-content">
-                
-                <header class="welcome-header">
-                    <div class="header-text">
+                <header class="portal-header">
+                    <div class="header-info">
                         <h1>Welcome, Abenezer Eshetu</h1>
-                        <p>Your Academic Information & Learning Resources in One Place</p>
+                        <p>Department of Computer Science &bull; Academic Year 2026</p>
+
                     </div>
-                    <div class="header-badge">
-                        <span><i class="fas fa-award"></i> 3rd Year CS</span>
+                    <div class="header-status">
+                        <span class="status-badge"><i class="fas fa-check-circle"></i> Active Regular Student</span>
                     </div>
                 </header>
 
-                <!-- 1. Student Profile Section -->
-                <section id="profile" class="card-section section-profile">
-                    <h2><i class="fas fa-id-card"></i> Student Profile</h2>
-                    <div class="profile-info">
-                        <h3>Personal & Academic Details</h3>
-                        <p><strong>Student ID:</strong> <span class="badge-id">0123/25</span></p>
-                        <p><strong>Full Name:</strong> Abenezer Eshetu</p>
-                        <p><strong>Department:</strong> Computer Science</p>
-                        <p><strong>Academic Year:</strong> Third Year</p>
-                        <p><strong>College:</strong> Admas University</p>
+
+                <section id="profile" class="portal-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-id-card"></i> Student Profile</h2>
+                        <p>Official student identification, academic standing, and degree progress information.</p>
                     </div>
-                </section>
-                
-                <!-- 2. Course Information Section -->
-<section id="courses" class="card-section section-courses">
-    <h2><i class="fas fa-chalkboard-teacher"></i> Course Information</h2>
-    <p class="section-subtitle">Enrolled academic courses and credit breakdown for this semester.</p>
-    
-    <!-- ለኮምፒውተር የሚሆን ሰንጠረዥ -->
-    <div class="table-wrapper desktop-table">
-        <table>
-            <thead>
-                <tr>
-                    <th>Course Code</th>
-                    <th>Course Name</th>
-                    <th>Credit Hours</th>
-                    <th>Semester</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><span class="code-pill">CS301</span></td>
-                    <td>Advanced Java Programming (AJP)</td>
-                    <td>3</td>
-                    <td><span class="sem-tag">First</span></td>
-                </tr>
-                <tr>
-                    <td><span class="code-pill">CS302</span></td>
-                    <td>Advanced Database Systems (ADBMS)</td>
-                    <td>3</td>
-                    <td><span class="sem-tag">First</span></td>
-                </tr>
-                <tr>
-                    <td><span class="code-pill">CO303</span></td>
-                    <td>Operating Systems</td>
-                    <td>3</td>
-                    <td><span class="sem-tag">First</span></td>
-                </tr>
-                <tr>
-                    <td><span class="code-pill">CO304</span></td>
-                    <td>Software Engineering</td>
-                    <td>4</td>
-                    <td><span class="sem-tag">First</span></td>
-                </tr>
-                <tr>
-                    <td><span class="code-pill">CO305</span></td>
-                    <td>Internet Programming</td>
-                    <td>3</td>
-                    <td><span class="sem-tag">First</span></td>
-                </tr>
-                <tr>
-                    <td><span class="code-pill">CO306</span></td>
-                    <td>Formal Language & Automata</td>
-                    <td>3</td>
-                    <td><span class="sem-tag">First</span></td>
-                </tr>
-            </tbody>
-            <tfoot>
-                <tr>
-                    <td colspan="2">Total Credit Hours</td>
-                    <td colspan="2">19 Credits</td>
-                </tr>
-            </tfoot>
-        </table>
-    </div>
-
-    <!-- ለስልክ እና ታብሌት የሚሆኑ የሚያምሩ የኮርስ ካርዶች (በሞባይል ሰንጠረዡ ተደብቆ ይህ ይመጣል) -->
-    <div class="mobile-courses-grid">
-        <div class="course-mobile-card">
-            <div class="course-card-header">
-                <span class="code-pill">CS301</span>
-                <span class="sem-tag">First Sem</span>
-            </div>
-            <h3>Advanced Java Programming (AJP)</h3>
-            <p><i class="fas fa-clock"></i> Credit Hours: <strong>3 Credits</strong></p>
-        </div>
-
-        <div class="course-mobile-card">
-            <div class="course-card-header">
-                <span class="code-pill">CS302</span>
-                <span class="sem-tag">First Sem</span>
-            </div>
-            <h3>Advanced Database Systems (ADBMS)</h3>
-            <p><i class="fas fa-clock"></i> Credit Hours: <strong>3 Credits</strong></p>
-        </div>
-
-        <div class="course-mobile-card">
-            <div class="course-card-header">
-                <span class="code-pill">CO303</span>
-                <span class="sem-tag">First Sem</span>
-            </div>
-            <h3>Operating Systems</h3>
-            <p><i class="fas fa-clock"></i> Credit Hours: <strong>3 Credits</strong></p>
-        </div>
-
-        <div class="course-mobile-card">
-            <div class="course-card-header">
-                <span class="code-pill">CO304</span>
-                <span class="sem-tag">First Sem</span>
-            </div>
-            <h3>Software Engineering</h3>
-            <p><i class="fas fa-clock"></i> Credit Hours: <strong>4 Credits</strong></p>
-        </div>
-
-        <div class="course-mobile-card">
-            <div class="course-card-header">
-                <span class="code-pill">CO305</span>
-                <span class="sem-tag">First Sem</span>
-            </div>
-            <h3>Internet Programming</h3>
-            <p><i class="fas fa-clock"></i> Credit Hours: <strong>3 Credits</strong></p>
-        </div>
-
-        <div class="course-mobile-card">
-            <div class="course-card-header">
-                <span class="code-pill">CO306</span>
-                <span class="sem-tag">First Sem</span>
-            </div>
-            <h3>Formal Language & Automata</h3>
-            <p><i class="fas fa-clock"></i> Credit Hours: <strong>3 Credits</strong></p>
-        </div>
-
-        <div class="course-total-box">
-            <span>Total Enrolled Credits:</span>
-            <strong>19 Credits</strong>
-        </div>
-    </div>
-</section>
-
-                
-                <!-- 3. Reading Materials Section -->
-                <section id="materials" class="card-section section-materials">
-                    <h2><i class="fas fa-book-reader"></i> Reading Materials & Resources</h2>
-                    <p class="section-subtitle">Curated external libraries and learning platforms to support your studies.</p>
-
-                    <div class="materials-list">
-                        <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" class="material-card card-blue">
-                            <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
-                            <h3>Google Scholar</h3>
-                            <p>Search across a wide variety of academic research and peer-reviewed articles.</p>
-                        </a>
-
-                        <a href="https://openstax.org/" target="_blank" rel="noopener noreferrer" class="material-card card-green">
-                            <div class="card-icon"><i class="fas fa-book"></i></div>
-                            <h3>OpenStax</h3>
-                            <p>Access free, peer-reviewed, openly licensed college textbooks.</p>
-                        </a>
-
-                        <a href="https://doaj.org/" target="_blank" rel="noopener noreferrer" class="material-card card-purple">
-                            <div class="card-icon"><i class="fas fa-newspaper"></i></div>
-                            <h3>DOAJ</h3>
-                            <p>Directory of Open Access Journals covering all scientific disciplines.</p>
-                        </a>
-
-                        <a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer" class="material-card card-amber">
-                            <div class="card-icon"><i class="fas fa-code"></i></div>
-                            <h3>W3Schools</h3>
-                            <p>Interactive web development and programming tutorials with references.</p>
-                        </a>
+                    <div class="profile-container">
+                        <div class="profile-photo-box">
+                            <img src="profile.jpg" alt="Abenezer Eshetu Profile" class="profile-img">
+                            <h3>Abenezer Eshetu</h3>
+                            <span class="student-role">B.Sc. in Computer Science</span>
+                        </div>
+                        <div class="profile-details-box">
+                            <div class="detail-row">
+                                <span class="detail-label">Student ID:</span>
+                                <span class="detail-value id-highlight">0134/25</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Full Name:</span>
+                                <span class="detail-value">Abenezer Eshetu</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Department:</span>
+                                <span class="detail-value">Computer Science</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Academic Year:</span>
+                                <span class="detail-value">3rd Year (undergraduate)</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Current Semester:</span>
+                                <span class="detail-value">Semester I</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Institution:</span>
+                                <span class="detail-value">Admas University</span>
+                            </div>
+                        </div>
                     </div>
-                </section>
 
-                <!-- 4. Contact Section (የኢሜይል አይከን የተስተካከለ) -->
-                <section id="contact" class="card-section section-contact">
-                    <h2><i class="fas fa-envelope"></i> Contact Information</h2>
-                    <div class="contact-box">
-                        <p>If you have any academic inquiries, project collaborations, or questions, feel free to reach out directly via email.</p>
-                        <div class="contact-info">
-                            <a href="mailto:fassilandualem1@gmail.com">
-                                <i class="fas fa-envelope-open-text"></i> fassilandualem1@gmail.com
-                            </a>
+                    <div class="progress-wrapper">
+                        <div class="progress-header">
+                            <span><strong>Degree Completion Progress</strong> (Year I &ndash; Year III sem I)</span>
+                            <span><strong>92 / 148 Credits</strong> (62%)</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="academic-stats">
+                        <div class="stat-box">
+                            <span class="stat-title">Completed Courses</span>
+                            <span class="stat-number">24 Courses (73 Credits)</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-title">Current Semester</span>
+                            <span class="stat-number">6 Courses (19 Credits)</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-title">Academic Standing</span>
+                            <span class="stat-number">Good Standing</span>
                         </div>
                     </div>
                 </section>
 
+                <section id="courses" class="portal-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-table"></i> Course Information &amp; Academic Record</h2>
+                        <p></p>Year I – Year III curriculum overview. Select any year to view courses.</p>
+                    </div>
+
+
+                    <div class="courses-accordion">
+                        <details class="year-accordion" open>
+                            <summary class="year-summary current-year">
+                                <span><i class="fas fa-graduation-cap"></i> Year III &ndash; Computer Science
+                                    (Current Year)</span>
+                                <span class="year-badge active-badge">19 Credits &bull; In Progress</span>
+                            </summary>
+
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+
+                                        <tr>
+                                            <th>Course Code</th>
+                                            <th>Course Title</th>
+                                            <th>Credit Hours</th>
+                                            <th>Semester</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>CS301</strong></td>
+                                            <td>Advanced Java Programming</td>
+                                            <td>3</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-progress">In Progress</span></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td><strong>CS302</strong></td>
+                                            <td>Advanced Database Management Systems</td>
+                                            <td>3</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-progress">In Progress</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>CS303</strong></td>
+                                            <td>Operating Systems</td>
+                                            <td>3</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-progress">In Progress</span></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td><strong>CS304</strong></td>
+                                            <td>Software Engineering</td>
+                                            <td>4</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-progress">In Progress</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>CS305</strong></td>
+                                            <td>Internet Programming</td>
+                                            <td>3</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-progress">In Progress</span></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td><strong>CS306</strong></td>
+                                            <td>Formal Language &amp; Automata Theory</td>
+                                            <td>3</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-progress">In Progress</span></td>
+                                        </tr>
+
+
+
+                                    </tbody>
+
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="2">Year III (Semester I) Subtotal</td>
+                                            <td colspan="3">19 Credit Hours</td>
+                                        </tr>
+                                    </tfoot>
+
+
+                                </table>
+                            </div>
+                        </details>
+
+                        <details class="year-accordion">
+                            <summary class="year-summary">
+                                <span><i class="fas fa-laptop-code"></i> Year II &mdash; Core Computer Science</span>
+                                <span class="year-badge done-badge">36 Credits &bull; Completed</span>
+                            </summary>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Course Code</th>
+                                            <th>Course Title</th>
+                                            <th>Credit Hours</th>
+                                            <th>Semester</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>CoSc201</strong></td>
+                                            <td>Fundamentals of programming I</td>
+                                            <td>3</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td><strong>CoSc202</strong></td>
+                                            <td>Digital Logic Design</td>
+                                            <td>3</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td><strong>CoSc203</strong></td>
+                                            <td>Discrete Mathematics &amp; Combinatorics</td>
+                                            <td>3</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td><strong>CoSc204</strong></td>
+                                            <td>Fundamentals of Database Systems</td>
+                                            <td>4</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td><strong>CoSc205</strong></td>
+                                            <td>Linear Algebra</td>
+                                            <td>3</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td><strong>CoSc2052</strong></td>
+                                            <td>Global Trends</td>
+                                            <td>2</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td><strong>CoSc2022</strong></td>
+                                            <td>Object-Oriented Programming (Java)</td>
+                                            <td>4</td>
+                                            <td>Semester II</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>CoSc2032</strong></td>
+                                            <td>Data Structures &amp; Algorithms</td>
+                                            <td>4</td>
+                                            <td>Semester II</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>CoSc2042</strong></td>
+                                            <td>Computer Organization &amp; Architecture</td>
+                                            <td>3</td>
+                                            <td>Semester II</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>CoSc2052</strong></td>
+                                            <td>Data Communication &amp; Computer Networking</td>
+                                            <td>4</td>
+                                            <td>Semester II</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>CoSc2062</strong></td>
+                                            <td>System Analysis and Design</td>
+                                            <td>3</td>
+                                            <td>Semester II</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+
+
+                                    </tbody>
+
+                                    <tfoot>
+
+                                        <tr>
+
+                                            <td colspan="2">Year II total Credit Hours (Sem I :18 | Sem II :18)</td>
+
+                                            <td colspan="3">36 Credit Hours (Completed)</td>
+
+                                        </tr>
+
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </details>
+                        <details class="year-accordion">
+                            <summary class="year-summary">
+                                <span><i class="fas fa-book"></i> Year I &mdash; Freshman &amp; Foundation
+                                    Courses</span>
+                                <span class="year-badge done-badge">37 Credits &bull; Completed</span>
+                            </summary>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Course Code</th>
+                                            <th>Course Title</th>
+                                            <th>Credit Hours</th>
+                                            <th>Semester</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Eng1011</strong></td>
+                                            <td>Cummunicative English Language Skills</td>
+                                            <td>3</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Phy1012</strong></td>
+                                            <td>General Physics</td>
+                                            <td>3</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Math1013</strong></td>
+                                            <td>Mathematics for Natural Sciences</td>
+                                            <td>3</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Psyc1014</strong></td>
+                                            <td>General Psychology</td>
+                                            <td>3</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>LoCT1015</strong></td>
+                                            <td>Critical Thinking &amp; Logic</td>
+                                            <td>3</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>GeES1016</strong></td>
+                                            <td>Geography of Ethiopia and the Horn </td>
+                                            <td>3</td>
+                                            <td>Semester I</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Eng1012</strong></td>
+                                            <td>Communication EnglishLanguage Skills II</td>
+                                            <td>3</td>
+                                            <td>Semester II</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Anth1013</strong></td>
+                                            <td>Social Anthropology</td>
+                                            <td>2</td>
+                                            <td>Semester II</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>MCi1014</strong></td>
+                                            <td>Moral and Civic Education</td>
+                                            <td>2</td>
+                                            <td>Semester II</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>EMTe1015</strong></td>
+                                            <td>Introduction to Emerging Technologies</td>
+                                            <td>3</td>
+                                            <td>Semester II</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>ENTR1016</strong></td>
+                                            <td>Entrepreneurship</td>
+                                            <td>3</td>
+                                            <td>Semester II</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>STAT1017</strong></td>
+                                            <td>Introduction to Statistics</td>
+                                            <td>3</td>
+                                            <td>Semester II</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>CoSc1018</strong></td>
+                                            <td>Fundamentals of Programming I (c++)</td>
+                                            <td>3</td>
+                                            <td>Semester II</td>
+                                            <td><span class="badge-completed">Completed</span></td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="2">Year I total credit hours(sem I:18 | sem II:19)</td>
+                                            <td colspan="3">37 Credit Hours </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="cumulative-summary">
+                        <span>Cumulative Registered Credits (Year I &ndash; Year III Sem I):</span>
+                        <strong>92 Credit Hours (62%)</strong>
+                    </div>
+                </section>
+                <section id="materials" class="portal-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-layer-group"></i> Reading Materials &amp; Course Resources</h2>
+                        <p>Recommended academic references, documentation, and video lectures for Computer Science
+                            courses.</p>
+                    </div>
+
+                    <ul class="materials-grid">
+                        <li class="material-item">
+                            <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">
+                                <span class="mat-badge">Internet Programming</span>
+                                <h3>MDN Web Docs</h3>
+                                <p>Official documentation and guides for HTML5, CSS3, JavaScript, and modern web
+                                    standards.</p>
+                            </a>
+                        </li>
+
+                        <li class="material-item">
+                            <a href="https://www.geeksforgeeks.org/computer-science-fundamentals/computer-science-tutorials/"
+                                target="_blank" rel="noopener noreferrer">
+                                <span class="mat-badge">Java &amp; OS</span>
+                                <h3>GeeksforGeeks CS Portal</h3>
+                                <p>Comprehensive lecture notes on Operating Systems, Advanced Java, and core CS
+                                    concepts.</p>
+                            </a>
+                        </li>
+
+                        <li class="material-item">
+                            <a href="https://www.w3schools.com/sql/" target="_blank" rel="noopener noreferrer">
+                                <span class="mat-badge">ADBMS</span>
+                                <h3>W3Schools SQL &amp; Database</h3>
+                                <p>Interactive SQL tutorials, relational database design, normalization, and query
+                                    optimization.</p>
+                            </a>
+                        </li>
+
+                        <li class="material-item">
+                            <a href="https://www.coursera.org/browse/computer-science/software-development"
+                                target="_blank" rel="noopener noreferrer">
+                                <span class="mat-badge">Software Engineering</span>
+                                <h3>Coursera Software Engineering</h3>
+                                <p>Structured courses on SDLC, Agile methodologies, UML modeling, and system
+                                    architecture.</p>
+                            </a>
+                        </li>
+
+                        <li class="material-item">
+                            <a href="https://www.youtube.com/@freecodecamp" target="_blank" rel="noopener noreferrer">
+                                <span class="mat-badge">Data Structures</span>
+                                <h3>freeCodeCamp YouTube CS</h3>
+                                <p> lectures on Data Structures, Algorithms, C++, and problem-solving.
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="material-item">
+                            <a href="https://www.tutorialspoint.com/automata_theory/index.htm" target="_blank"
+                                rel="noopener noreferrer">
+                                <span class="mat-badge">Automata Theory</span>
+                                <h3>TutorialsPoint Automata</h3>
+                                <p>Step-by-step guides on Finite Automata (DFA/NFA), Context-Free Grammars, and Turing
+                                    Machines.</p>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+                <section id="contact" class="portal-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-envelope"></i>Contact &amp; Academic Support</h2>
+                        <p>Reach out for any academic inquiries or course-related communication.</p>
+                    </div>
+                    <div class="contact-container">
+                        <div class="contact-card">
+                            <p>For any questions regarding coursework, group assignments, or academic records, please
+                                send
+                                an email directly: </p>
+                            <div class="email-action">
+                                <a href="mailto:fassilandualem1@gmail.com" class="email-link">
+                                    <i class="fas fa-envelope-open-text"></i> fassilandualem1@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+
             </main>
         </div>
-
-        <!-- ሙሉ ገጹን የሚይዝ ግርጌ (Full-Width Footer ከሁለቱም ክፍሎች ስር ግጥም የሚል) -->
-        <footer class="full-footer">
-            <p>&copy; 2026 Student Academic Portal. All rights reserved.</p>
-            <p>Designed for academic information and learning resources.</p>
+        <footer class="portal-footer">
+            <p>&copy; 2026 Student Academic Portal &mdash; Department of Computer Science, Admas University.</p>
         </footer>
     </div>
 
-    <script>
-        function showSection(sectionId, element) {
-            const sections = document.querySelectorAll('main section');
-            sections.forEach(sec => sec.style.display = 'none');
-            
-            document.getElementById(sectionId).style.display = 'block';
-            
-            const links = document.querySelectorAll('.sidebar nav a');
-            links.forEach(link => link.classList.remove('active-link'));
-            if(element) {
-                element.classList.add('active-link');
-            }
-        }
 
-        window.onload = function() {
-            const defaultLink = document.querySelector('.sidebar nav a[href="#profile"]');
-            showSection('profile', defaultLink);
-        };
-    </script>
+    <script src="script.js"></script>
 </body>
+</body>
+
 </html>
