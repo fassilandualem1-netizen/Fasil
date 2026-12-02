@@ -1,549 +1,924 @@
-/* =========================================
-   1. መሠረታዊ አቀማመጥ (Global & Resets)
-   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --sidebar-bg: #0f172a;
+    --primary-blue: #2563eb;
+    --page-bg: #e2e8f0;
+    --card-bg: #ffffff;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+}
+
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background-color: #cbd5e1;
-    color: #0f172a;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--text-dark);
     line-height: 1.6;
-    min-height: 100vh;
+    overflow-x: hidden;
 }
 
 .page-wrapper {
     display: flex;
-    flex-direction: column;
     min-height: 100vh;
+    flex-direction: column;
 }
 
 .dashboard-container {
     display: flex;
     flex: 1;
-    align-items: stretch;
 }
 
-/* =========================================
-   2. የጎን ሜኑ (Sidebar - ለ Desktop)
-   ========================================= */
+/* =========================================================
+   Sidebar (የጎን ሜኑ)
+   ========================================================= */
 .sidebar {
-    width: 220px;
-    flex-shrink: 0;
-    background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+    width: 260px;
+    background-color: var(--sidebar-bg);
     color: #ffffff;
-    padding: 25px 15px;
-    box-shadow: 4px 0 15px rgba(15, 23, 42, 0.15);
-    z-index: 10;
+    padding: 30px 20px;
+    position: sticky;
+    height: 100vh;
+    top: 0;
+    flex-shrink: 0;
 }
 
-.sidebar-header {
+.sidebar-brand {
     text-align: center;
     margin-bottom: 25px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.sidebar-header h2 {
-    font-size: 18px;
+.sidebar-brand i {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
     color: #38bdf8;
-    font-weight: 700;
 }
 
-.sidebar nav ul {
+.sidebar-brand h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-brand span {
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.sidebar-nav ul {
     list-style: none;
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.sidebar nav a {
+.sidebar-nav a {
     display: flex;
     align-items: center;
     text-decoration: none;
     color: #cbd5e1;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 12px 15px;
-    border-radius: 10px;
-    transition: all 0.25s ease;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    gap: 12px;
+    transition: all 0.2s ease;
 }
 
-.sidebar nav a i {
-    margin-right: 10px;
-    font-size: 16px;
-    width: 20px;
-    text-align: center;
-}
-
-.sidebar nav a:hover,
-.sidebar nav a.active-link {
-    background: linear-gradient(90deg, #2563eb, #0284c7);
+.sidebar-nav a:hover {
+    background-color: var(--primary-blue);
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+    transform: translateX(4px);
 }
 
-/* =========================================
-   3. ዋናው የገጽ ክፍል (Main Content)
-   ========================================= */
+/* =========================================================
+   Main Content & Top Welcome Banner
+   ========================================================= */
 .main-content {
     flex: 1;
-    padding: 25px 30px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    min-width: 0;
-    max-width: 1100px;
+    min-width: 0; /* Prevents horizontal overflow */
+    padding: 32px 40px;
+    max-width: 1140px;
+    margin: 0 auto;
+    width: 100%;
 }
 
-/* የ Welcome Header */
-.welcome-header {
-    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 60%, #0284c7 100%);
+
+.portal-header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
     color: #ffffff;
-    padding: 24px 30px;
+    padding: 28px 32px;
     border-radius: 14px;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.2);
 }
 
-.welcome-header h1 {
-    color: #ffffff;
-    font-size: 24px;
-    font-weight: 700;
-    margin-bottom: 4px;
+.header-info h1 {
+    font-size: 1.75rem;
+    margin-bottom: 5px;
 }
 
-.welcome-header p {
-    color: #bae6fd;
-    font-size: 14.5px;
+.header-info p {
+    color: #dbeafe;
+    font-size: 0.95rem;
 }
 
-.header-badge span {
+.status-badge {
     background-color: rgba(255, 255, 255, 0.18);
-    padding: 7px 14px;
-    border-radius: 25px;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
     font-weight: 600;
-    font-size: 13px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
 }
 
-/* =========================================
-   4. የሴክሽኖች ዲዛይን (Card Sections)
-   ========================================= */
-.card-section {
-    padding: 26px 28px;
+/* =========================================================
+   Shared Portal Sections & Section Header
+   ========================================================= */
+.portal-section {
+    background-color: #f8fafc;
     border-radius: 14px;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-    display: none;
-    animation: fadeIn 0.3s ease-out;
+    padding: 28px 32px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #0284c7;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
+.section-header {
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
 }
 
-.section-profile {
-    background: linear-gradient(145deg, #f0f7ff 0%, #e0f2fe 100%);
-    border: 1px solid #bae6fd;
-    border-top: 5px solid #0284c7;
-}
-
-.section-courses {
-    background: linear-gradient(145deg, #f5f3ff 0%, #ede9fe 100%);
-    border: 1px solid #ddd6fe;
-    border-top: 5px solid #4f46e5;
-}
-
-.section-materials {
-    background: linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%);
-    border: 1px solid #bbf7d0;
-    border-top: 5px solid #0d9488;
-}
-
-.section-contact {
-    background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
-    border: 1px solid #fde68a;
-    border-top: 5px solid #d97706;
-}
-
-section h2 {
+.section-header h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
     color: #0f172a;
-    font-size: 20px;
-    margin-bottom: 16px;
-    border-bottom: 2px solid rgba(15, 23, 42, 0.1);
-    padding-bottom: 10px;
     display: flex;
     align-items: center;
     gap: 10px;
+    margin-bottom: 4px;
 }
 
-.section-subtitle {
-    color: #334155;
-    margin-bottom: 18px;
-    font-size: 14.5px;
-    font-weight: 500;
+.section-header h2 i {
+    color: #0f172a;
+    font-size: 1.2rem;
 }
 
-/* =========================================
-   5. የተማሪ ፕሮፋይል ውስጣዊ ካርድ (Clean & Wide)
-   ========================================= */
-.profile-info {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-    color: #f8fafc;
-    padding: 24px;
-    border-radius: 12px;
+.section-header p {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* =========================================================
+   Student Profile (Dark Navy Photo Card + Dark Navy Details)
+   ========================================================= */
+.profile-container {
+    display: flex;
+    flex-wrap: wrap; /* Wraps cleanly instead of overflowing */
+    gap: 24px;
+    align-items: stretch;
+    margin-bottom: 24px;
+}
+
+.profile-photo-box {
+    background: linear-gradient(145deg, #0f172a, #1e3a8a);
+    color: #ffffff;
+    text-align: center;
+    padding: 28px 22px;
+    border-radius: 16px;
+    flex: 1 1 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+}
+
+.profile-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #38bdf8;
+    padding: 3px;
+    background-color: #0f172a;
+    margin-bottom: 14px;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    transition: transform 0.3s ease;
+}
+
+.profile-img:hover {
+    transform: scale(1.05);
+}
+
+.profile-photo-box h3 {
+    font-size: 1.2rem;
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.student-role {
+    font-size: 0.8rem;
+    color: #7dd3fc;
+    background-color: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-weight: 600;
+}
+
+.profile-details-box {
+    flex: 1;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
     border-left: 5px solid #38bdf8;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    border-radius: 14px;
+    padding: 10px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
 }
 
-.profile-info h3 {
-    margin-bottom: 16px;
-    color: #38bdf8;
-    font-size: 16.5px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-    padding-bottom: 8px;
-}
-
-.profile-info p {
-    font-size: 15px;
-    margin-bottom: 12px;
-    padding-bottom: 12px;
-    border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+.detail-row {
     display: flex;
     align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.profile-info p:last-child {
+.detail-row:last-child {
     border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
 }
 
-.profile-info strong {
-    color: #93c5fd;
-    width: 145px;
+.detail-label {
+    width: 170px;
     flex-shrink: 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #7dd3fc;
 }
 
-.badge-id {
+.detail-value {
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.id-highlight {
     background-color: #38bdf8;
     color: #0f172a;
-    padding: 3px 10px;
-    border-radius: 6px;
+    padding: 4px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
     font-weight: 700;
-    font-size: 13.5px;
+    letter-spacing: 0.5px;
 }
 
-/* =========================================
-   6. የኮርስ ሰንጠረዥ (Table)
-   ========================================= */
-.table-wrapper {
+/* =========================================================
+   Progress Bar & Academic Stats (Compact Dark-Navy Theme)
+   ========================================================= */
+.progress-wrapper {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    border-left: 5px solid #38bdf8;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #e2e8f0;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    width: 62%;
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #60a5fa);
+    border-radius: 999px;
+}
+
+.academic-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stat-box {
+    background-color: #0f172a;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-top: 3px solid #38bdf8;
+    padding: 14px 16px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    transition: transform 0.2s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-2px);
+}
+
+.stat-title {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    color: #7dd3fc;
+    margin-bottom: 4px;
+}
+
+.stat-number {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* =========================================================
+   Courses Accordion & Tables (Unified Dark-Navy Dashboard)
+   ========================================================= */
+#courses.portal-section {
+    background-color: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-top: 4px solid #2563eb;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.courses-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.year-accordion {
+    background: linear-gradient(145deg, #0f172a, #172554);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-left: 5px solid #38bdf8;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.year-accordion:hover {
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+}
+
+.year-summary {
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    background-color: rgba(15, 23, 42, 0.55);
+    font-weight: 700;
+    font-size: 1rem;
+    color: #f8fafc;
+    list-style: none;
+    transition: background-color 0.2s ease;
+}
+
+.year-summary::-webkit-details-marker {
+    display: none;
+}
+
+.year-summary:hover {
+    background-color: rgba(37, 99, 235, 0.22);
+}
+
+.year-accordion[open] .year-summary {
+    background-color: rgba(30, 58, 138, 0.45);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.year-badge {
+    font-size: 0.76rem;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+
+.active-badge {
+    background-color: #38bdf8;
+    color: #0f172a;
+}
+
+.done-badge {
+    background-color: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.4);
+}
+
+.table-container {
     overflow-x: auto;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(30, 27, 75, 0.1);
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    overflow: hidden;
-}
-
-thead {
-    background: linear-gradient(90deg, #1e1b4b, #312e81);
-    color: #ffffff;
-}
-
-th {
-    font-weight: 600;
-    font-size: 14px;
-    padding: 14px 16px;
     text-align: left;
+    font-size: 0.9rem;
 }
 
-td {
-    padding: 13px 16px;
-    border-bottom: 1px solid #c7d2fe;
-    color: #1e1b4b;
-    font-weight: 600;
-    font-size: 14px;
-}
-
-tbody tr:nth-child(even) { background-color: #eef2ff; }
-tbody tr:nth-child(odd) { background-color: #e0e7ff; }
-tbody tr:hover { background-color: #c7d2fe; }
-
-.code-pill {
-    background-color: #312e81;
-    color: #ffffff;
-    padding: 4px 8px;
-    border-radius: 6px;
+thead th {
+    background-color: rgba(15, 23, 42, 0.85);
+    color: #7dd3fc;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
     font-weight: 700;
-    font-size: 12px;
+    padding: 13px 18px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    white-space: nowrap;
 }
 
-.sem-tag {
-    background-color: #059669;
+th, td {
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.025);
+}
+
+tbody tr:hover {
+    background-color: rgba(56, 189, 248, 0.1);
+}
+
+/* Course Code */
+tbody td:nth-child(1) {
+    color: #38bdf8;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86rem;
+    white-space: nowrap;
+}
+
+/* Course Title */
+tbody td:nth-child(2) {
     color: #ffffff;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
+}
+
+/* Credit Hours */
+tbody td:nth-child(3) {
+    text-align: center;
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+/* Semester */
+tbody td:nth-child(4) {
+    color: #94a3b8;
+    font-weight: 500;
+    white-space: nowrap;
 }
 
 tfoot {
-    background: linear-gradient(90deg, #312e81, #4338ca);
+    background-color: rgba(37, 99, 235, 0.2);
     font-weight: 700;
-}
-
-tfoot td {
     color: #ffffff;
-    border: none;
+    border-top: 1px solid rgba(56, 189, 248, 0.25);
 }
 
-/* =========================================
-   7. የንባብ ማጣቀሻ ካርዶች (Material Cards)
-   ========================================= */
-.materials-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 16px;
-}
-
-.material-card {
-    padding: 20px;
-    border-radius: 12px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    color: #ffffff;
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
-}
-
-.card-icon {
-    font-size: 20px;
-    margin-bottom: 12px;
-    width: 42px;
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    background-color: rgba(255, 255, 255, 0.2);
-}
-
-.card-blue { background: linear-gradient(135deg, #1d4ed8, #2563eb); }
-.card-green { background: linear-gradient(135deg, #047857, #10b981); }
-.card-purple { background: linear-gradient(135deg, #6d28d9, #8b5cf6); }
-.card-amber { background: linear-gradient(135deg, #b45309, #d97706); }
-
-.material-card h3 {
-    font-size: 16.5px;
-    margin-bottom: 6px;
-    font-weight: 700;
-}
-
-.material-card p {
-    color: rgba(255, 255, 255, 0.92);
-    font-size: 13.5px;
-}
-
-.material-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.22);
-}
-
-/* =========================================
-   8. ኮንታክት እና ፉተር (Contact & Full Footer)
-   ========================================= */
-.contact-box {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    padding: 24px;
-    border-radius: 12px;
-    color: #f8fafc;
-    border-left: 5px solid #f59e0b;
-}
-
-.contact-box p {
-    color: #e2e8f0;
-    font-size: 15px;
-    margin-bottom: 16px;
-}
-
-.contact-info a {
-    background: linear-gradient(90deg, #d97706, #f59e0b);
-    color: #0f172a;
-    text-decoration: none;
-    font-weight: 700;
-    padding: 11px 18px;
-    border-radius: 8px;
-    transition: 0.3s;
+.badge-progress {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    word-break: break-all;
+    background-color: rgba(245, 158, 11, 0.16);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-.full-footer {
-    width: 100%;
-    text-align: center;
-    padding: 18px 15px;
-    background-color: #090d16;
+.badge-completed {
+    display: inline-flex;
+    align-items: center;
+    background-color: rgba(16, 185, 129, 0.16);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.cumulative-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    border-left: 5px solid #38bdf8;
+    color: #e2e8f0;
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+}
+
+.cumulative-summary strong {
+    color: #38bdf8;
+    font-size: 1.08rem;
+    font-weight: 800;
+}
+
+/* =========================================================
+   Reading Materials & Resources (Vibrant Gradient Cards)
+   ========================================================= */
+#materials.portal-section {
+    background-color: #ecfdf5;
+    border-top: 4px solid #0d9488;
+}
+
+.material-grid,
+.materials-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.material-item a {
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-decoration: none;
+    height: 100%;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.material-item a:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.22);
+}
+
+.material-item:nth-child(1) a {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.material-item:nth-child(2) a {
+    background: linear-gradient(135deg, #059669, #10b981);
+}
+
+.material-item:nth-child(3) a {
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+}
+
+.material-item:nth-child(4) a {
+    background: linear-gradient(135deg, #ea580c, #d97706);
+}
+
+.material-item:nth-child(5) a {
+    background: linear-gradient(135deg, #e11d48, #be123c);
+}
+
+.material-item:nth-child(6) a {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+}
+
+.mat-badge {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(4px);
+}
+
+.material-item h3 {
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.material-item p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   Contact & Academic Support (Amber Accent + Dark Card)
+   ========================================================= */
+#contact.portal-section {
+    background-color: #fffbeb;
+    border-top: 4px solid #d97706;
+}
+
+.contact-card {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    border-left: 5px solid #f59e0b;
+    border-radius: 12px;
+    padding: 28px 30px;
+    text-align: left;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+}
+
+.contact-card p {
+    color: #e2e8f0;
+    margin-bottom: 20px;
+    font-size: 0.96rem;
+    line-height: 1.6;
+}
+
+.email-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #f59e0b;
+    color: #0f172a;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.email-link:hover {
+    background-color: #fbbf24;
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.portal-footer {
+    background-color: var(--sidebar-bg);
     color: #94a3b8;
-    font-size: 13px;
-    border-top: 2px solid #1e293b;
+    text-align: center;
+    padding: 18px 20px;
+    font-size: 0.88rem;
 }
 
-/* =========================================
-   9. የሞባይል እይታ (በስልክም ልክ እንደ ዴስክቶፕ ሰፍቶ እንዲያምር!)
-   ========================================= */
+/* =========================================================
+   Tab Switching & Active Sidebar Link
+   ========================================================= */
+.portal-section {
+    display: none;
+}
+
+.portal-section.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sidebar-nav a.active {
+    background-color: var(--primary-blue);
+    color: #ffffff;
+}
+
+.sidebar-nav a:focus {
+    outline: none;
+}
+
+/* =========================================================
+   Responsive Design (ስልክ፣ ታብሌት እና ጠባብ ስክሪን)
+   ========================================================= */
+.table-container {
+    width: 100%;
+    overflow-x: hidden; /* ወደ ጎን ስክሮልን ሙሉ በሙሉ ያጠፋል */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.78rem; /* የሰንጠረዡን ጽሁፍ መጠን ያሳንሳል */
+}
+
+thead th {
+    background-color: rgba(15, 23, 42, 0.85);
+    color: #7dd3fc;
+    font-size: 0.65rem; /* የራስጌውን ጽሁፍ ያሳንሳል */
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-weight: 700;
+    padding: 10px 6px; /* የጎን ክፍተትን ያጠባል */
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    white-space: normal; /* ረጅም ራስጌ ከሆነ ወደ ታች እንዲወርድ ይፈቅዳል */
+}
+
+th, td {
+    padding: 10px 6px; /* የጎን ክፍተትን ከ18px ወደ 6px ዝቅ ያደርጋል */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Course Code */
+tbody td:nth-child(1) {
+    color: #38bdf8;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.76rem;
+    white-space: nowrap;
+}
+
+/* Course Title */
+tbody td:nth-child(2) {
+    color: #ffffff;
+    font-weight: 500;
+    white-space: normal; /* ረጅም የኮርስ ስም ሲሆን ወደ ታች እንዲታጠፍ */
+    line-height: 1.3;
+}
+
+/* Credit Hours */
+tbody td:nth-child(3) {
+    text-align: center;
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+/* Semester */
+tbody td:nth-child(4) {
+    color: #94a3b8;
+    font-weight: 500;
+    font-size: 0.74rem;
+    white-space: nowrap;
+}
+
+.badge-progress,
+.badge-completed {
+    padding: 3px 7px;
+    font-size: 0.68rem; /* የ Status ባጁን መጠን ያሳንሳል */
+    white-space: nowrap;
+}
+
 @media (max-width: 768px) {
-    /* በስልክ ጊዜ ሜኑው ከጎን ወጥቶ ከላይ ይሆናል፣ ገጹም ሙሉ ስፋት ያገኛል */
     .dashboard-container {
         flex-direction: column;
     }
 
     .sidebar {
         width: 100%;
-        padding: 14px 12px;
-        position: sticky;
-        top: 0;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+        height: auto;
+        position: static;
+        padding: 18px 15px;
     }
 
-    .sidebar-header {
-        margin-bottom: 10px;
-        padding-bottom: 8px;
+    .sidebar-brand {
+        padding-bottom: 12px;
+        margin-bottom: 12px;
     }
 
-    .sidebar-header h2 {
-        font-size: 16px;
-    }
-
-    /* 4ቱ የሜኑ ሊንኮች ጎን ለጎን (Horizontal) በሰድር ይቀመጣሉ */
-    .sidebar nav ul {
+    .sidebar-nav ul {
         flex-direction: row;
-        justify-content: space-between;
-        gap: 6px;
-    }
-
-    .sidebar nav li {
-        flex: 1;
-    }
-
-    .sidebar nav a {
-        flex-direction: column;
+        flex-wrap: wrap;
         justify-content: center;
-        padding: 8px 4px;
-        font-size: 11.5px;
-        text-align: center;
-        border-radius: 8px;
-    }
-
-    .sidebar nav a i {
-        margin-right: 0;
-        margin-bottom: 4px;
-        font-size: 15px;
-    }
-
-    /* ዋናው ገጽ 100% ሙሉ የስልኩን ስክሪን ይይዛል */
-    .main-content {
-        width: 100%;
-        padding: 14px 12px;
-        gap: 14px;
-    }
-
-    .welcome-header {
-        padding: 18px 20px;
-    }
-
-    .welcome-header h1 {
-        font-size: 19px;
-    }
-
-    .card-section {
-        padding: 18px 16px;
-    }
-
-    /* በፕሮፋይል ውስጥ ጽሁፎቹ ልክ እንደ ፎቶ 1 ጎን ለጎን እንዲሆኑ */
-    .profile-info p {
-        flex-direction: row;
-        align-items: center;
-        font-size: 13.5px;
-    }
-
-    .profile-info strong {
-        width: 115px;
-    }
-}
-
-
-/* በዲፎልት የሞባይል ካርዶቹ በኮምፒውተር ላይ አይታዩም */
-.mobile-courses-grid {
-    display: none;
-}
-
-/* በስልክ ስክሪን ጊዜ ሰንጠረዡ ተደብቆ ካርዶቹ ይወጣሉ */
-@media (max-width: 768px) {
-    .desktop-table {
-        display: none;
-    }
-
-    .mobile-courses-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .course-mobile-card {
-        background: #ffffff;
-        padding: 16px;
-        border-radius: 10px;
-        border-left: 5px solid #4f46e5;
-        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
-        display: flex;
-        flex-direction: column;
         gap: 8px;
     }
 
-    .course-card-header {
+    .sidebar-nav a {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .portal-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 14px;
+        padding: 22px 18px;
+    }
+
+    .portal-section {
+        padding: 20px 16px;
+    }
+
+    .section-header h2 {
+        font-size: 1.15rem;
+    }
+
+    .section-header p {
+        font-size: 0.85rem;
+    }
+
+    .profile-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .profile-photo-box {
+        flex: 1 1 100%;
+        width: 100%;
+        padding: 20px 16px;
+    }
+
+    .profile-img {
+        width: 105px;
+        height: 105px;
+        margin-bottom: 10px;
+    }
+
+    .profile-details-box {
+        padding: 8px 18px;
+    }
+
+    .detail-row {
+        padding: 12px 0;
+    }
+
+    .detail-label {
+        width: 130px;
+        font-size: 0.85rem;
+    }
+
+    .detail-value {
+        font-size: 0.9rem;
+    }
+
+    .academic-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-box {
         display: flex;
         justify-content: space-between;
         align-items: center;
+        text-align: left;
+        padding: 12px 16px;
+        border-top: 1px solid rgba(56, 189, 248, 0.22);
+        border-left: 4px solid #38bdf8;
     }
 
-    .course-mobile-card h3 {
-        font-size: 15.5px;
-        color: #1e1b4b;
-        font-weight: 700;
+    .stat-title {
+        margin-bottom: 0;
     }
 
-    .course-mobile-card p {
-        font-size: 13.5px;
-        color: #475569;
+    .year-summary {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
     }
 
-    .course-total-box {
-        background: #312e81;
-        color: #ffffff;
-        padding: 14px;
-        border-radius: 10px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-weight: 700;
-        font-size: 15px;
-        box-shadow: 0 4px 10px rgba(49, 46, 129, 0.2);
+    .cumulative-summary {
+        flex-direction: column;
+        text-align: center;
+        gap: 6px;
+    }
+
+    .contact-card {
+        padding: 22px 18px;
     }
 }
