@@ -1,924 +1,1118 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
 :root {
-    --sidebar-bg: #0f172a;
-    --primary-blue: #2563eb;
-    --page-bg: #e2e8f0;
-    --card-bg: #ffffff;
-    --text-dark: #1e293b;
-    --text-muted: #64748b;
-    --border-color: #cbd5e1;
+  --bg-dark: #06060a;
+  --card-bg: rgba(16, 16, 24, 0.62);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(243, 213, 165, 0.22);
+  --gold: #f3d5a5;
+  --rose: #f43f5e;
+  --rose-deep: #be123c;
+  --success: #10b981;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
 }
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-html {
-    scroll-behavior: smooth;
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+input, textarea {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: var(--page-bg);
-    color: var(--text-dark);
-    line-height: 1.6;
-    overflow-x: hidden;
-}
+  font-family: 'Noto Sans Ethiopic', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ቋሚ የከዋክብት ካንቫስ */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ለስላሳ የብርሃን ቀለማት */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.32;
+  animation: floatOrb 16s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, #e11d48, transparent 70%);
+  top: -15%;
+  left: -5%;
+}
+
+.orb-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #7c3aed, transparent 70%);
+  bottom: -20%;
+  right: -5%;
+  animation-delay: -8s;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(35px, 40px) scale(1.12); }
+}
+
+/* የላይኛው አመልካች እና የሙዚቃ መቆጣጠሪያ */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  pointer-events: none;
+}
+
+.step-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.step-dots .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.2);
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+.step-dots .dot.active {
+  width: 22px;
+  background: var(--gold);
+}
+
+.audio-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(16, 16, 24, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  color: var(--gold);
+  padding: 7px 13px;
+  border-radius: 99px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: opacity 0.4s, transform 0.2s, border-color 0.2s;
+}
+
+.audio-pill:hover {
+  border-color: var(--border-glow);
+}
+
+.audio-pill.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.audio-pill.muted {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.eq-bars i {
+  display: block;
+  width: 2.5px;
+  background: var(--rose);
+  border-radius: 2px;
+  animation: eqBounce 0.9s infinite ease-in-out;
+}
+
+.eq-bars i:nth-child(1) { height: 6px; animation-delay: 0s; }
+.eq-bars i:nth-child(2) { height: 12px; animation-delay: 0.2s; }
+.eq-bars i:nth-child(3) { height: 8px; animation-delay: 0.4s; }
+
+.audio-pill.muted .eq-bars i {
+  animation: none;
+  height: 3px;
+  background: var(--text-muted);
+}
+
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+/* የገጾች መቀያየሪያ */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stage.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(18px) scale(0.96);
+}
+
+.stage.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* ሲኒማዊ የብርጭቆ ካርድ */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-glow);
+  border-radius: 30px;
+  padding: 34px 24px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.85),
+              inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.icon-ring {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at top, rgba(243, 213, 165, 0.14), rgba(244, 63, 94, 0.05));
+  border: 1px solid var(--border-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  box-shadow: 0 0 28px rgba(243, 213, 165, 0.12);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  background: rgba(243, 213, 165, 0.08);
+  border: 1px solid rgba(243, 213, 165, 0.22);
+  padding: 4px 14px;
+  border-radius: 99px;
+  margin-bottom: 14px;
+}
+
+h1, h2 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+  margin-bottom: 26px;
+}
+
+/* መጻፊያ እና ንዝረት (Shake on Error) */
+.input-wrapper {
+  margin-bottom: 14px;
+}
+
+.input-wrapper.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.42);
+  color: white;
+  font-size: 1rem;
+  font-family: inherit;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]::placeholder {
+  color: #64748b;
+}
+
+input[type="text"]:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(243, 213, 165, 0.16);
+}
+
+.error-text {
+  color: #fda4af;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.error-text.hidden {
+  display: none;
+}
+
+/* በተኖች */
+.btn-primary, .btn-success, .btn-danger, .btn-glass {
+  padding: 13px 22px;
+  border-radius: 16px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+  color: white;
+  width: 100%;
+  box-shadow: 0 12px 28px -6px rgba(244, 63, 94, 0.42);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px -6px rgba(244, 63, 94, 0.55);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
 
-.page-wrapper {
-    display: flex;
-    min-height: 100vh;
-    flex-direction: column;
+/* ምዕራፍ 2፡ የከዋክብት ስም */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
 }
 
-.dashboard-container {
-    display: flex;
-    flex: 1;
+.canvas-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 68px 20px 26px;
 }
 
-/* =========================================================
-   Sidebar (የጎን ሜኑ)
-   ========================================================= */
-.sidebar {
-    width: 260px;
-    background-color: var(--sidebar-bg);
-    color: #ffffff;
-    padding: 30px 20px;
-    position: sticky;
-    height: 100vh;
-    top: 0;
-    flex-shrink: 0;
+.top-controls, .bottom-caption {
+  pointer-events: auto;
+  text-align: center;
 }
 
-.sidebar-brand {
-    text-align: center;
-    margin-bottom: 25px;
-    padding-bottom: 25px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.sidebar-brand i {
-    font-size: 2.2rem;
-    margin-bottom: 10px;
-    color: #38bdf8;
-}
-
-.sidebar-brand h2 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-}
-
-.sidebar-brand span {
-    font-size: 0.85rem;
-    color: #94a3b8;
-}
-
-.sidebar-nav ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
+.btn-glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--gold);
+  border: 1px solid var(--border-glow);
+  font-size: 0.88rem;
+  padding: 10px 20px;
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.touch-hint {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: rgba(248, 250, 252, 0.45);
+  pointer-events: none;
+}
+
+.bottom-caption {
+  background: var(--card-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  padding: 22px;
+  border-radius: 26px;
+  border: 1px solid var(--border-subtle);
+  max-width: 400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.nostalgia-line {
+  font-size: 0.93rem;
+  margin-bottom: 18px;
+  line-height: 1.7;
+  color: #e2e8f0;
+}
+
+/* ምዕራፍ 3፡ Hold-to-Unlock */
+.hold-wrapper {
+  position: relative;
+  width: 152px;
+  height: 152px;
+  margin: 20px auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hold-ripple {
+  position: absolute;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 213, 165, 0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hold-wrapper.holding .hold-ripple {
+  animation: rippleOut 1.2s infinite ease-out;
+}
 
-.sidebar-nav a {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-    color: #cbd5e1;
-    padding: 12px 16px;
-    border-radius: 8px;
-    font-weight: 500;
-    gap: 12px;
-    transition: all 0.2s ease;
-}
-
-.sidebar-nav a:hover {
-    background-color: var(--primary-blue);
-    color: #ffffff;
-    transform: translateX(4px);
+@keyframes rippleOut {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.75); opacity: 0; }
 }
 
-/* =========================================================
-   Main Content & Top Welcome Banner
-   ========================================================= */
-.main-content {
-    flex: 1;
-    min-width: 0; /* Prevents horizontal overflow */
-    padding: 32px 40px;
-    max-width: 1140px;
-    margin: 0 auto;
-    width: 100%;
-}
-
-
-.portal-header {
-    background: linear-gradient(135deg, #1e3a8a, #2563eb);
-    color: #ffffff;
-    padding: 28px 32px;
-    border-radius: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.2);
-}
-
-.header-info h1 {
-    font-size: 1.75rem;
-    margin-bottom: 5px;
-}
-
-.header-info p {
-    color: #dbeafe;
-    font-size: 0.95rem;
-}
-
-.status-badge {
-    background-color: rgba(255, 255, 255, 0.18);
-    padding: 8px 16px;
-    border-radius: 50px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-}
-
-/* =========================================================
-   Shared Portal Sections & Section Header
-   ========================================================= */
-.portal-section {
-    background-color: #f8fafc;
-    border-radius: 14px;
-    padding: 28px 32px;
-    margin-bottom: 30px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-    border: 1px solid #e2e8f0;
-    border-top: 4px solid #0284c7;
-}
-
-.section-header {
-    margin-bottom: 22px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-.section-header h2 {
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: #0f172a;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 4px;
-}
-
-.section-header h2 i {
-    color: #0f172a;
-    font-size: 1.2rem;
-}
-
-.section-header p {
-    color: #64748b;
-    font-size: 0.9rem;
-}
-
-/* =========================================================
-   Student Profile (Dark Navy Photo Card + Dark Navy Details)
-   ========================================================= */
-.profile-container {
-    display: flex;
-    flex-wrap: wrap; /* Wraps cleanly instead of overflowing */
-    gap: 24px;
-    align-items: stretch;
-    margin-bottom: 24px;
-}
-
-.profile-photo-box {
-    background: linear-gradient(145deg, #0f172a, #1e3a8a);
-    color: #ffffff;
-    text-align: center;
-    padding: 28px 22px;
-    border-radius: 16px;
-    flex: 1 1 240px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
-}
-
-.profile-img {
-    width: 130px;
-    height: 130px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #38bdf8;
-    padding: 3px;
-    background-color: #0f172a;
-    margin-bottom: 14px;
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
-    transition: transform 0.3s ease;
-}
-
-.profile-img:hover {
-    transform: scale(1.05);
-}
-
-.profile-photo-box h3 {
-    font-size: 1.2rem;
-    color: #ffffff;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.student-role {
-    font-size: 0.8rem;
-    color: #7dd3fc;
-    background-color: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    padding: 4px 14px;
-    border-radius: 50px;
-    font-weight: 600;
-}
-
-.profile-details-box {
-    flex: 1;
-    background: linear-gradient(135deg, #0f172a, #1e3a8a);
-    border-left: 5px solid #38bdf8;
-    border-radius: 14px;
-    padding: 10px 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
-}
-
-.detail-row {
-    display: flex;
-    align-items: center;
-    padding: 15px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.detail-row:last-child {
-    border-bottom: none;
-}
-
-.detail-label {
-    width: 170px;
-    flex-shrink: 0;
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: #7dd3fc;
-}
-
-.detail-value {
-    font-size: 0.96rem;
-    font-weight: 500;
-    color: #ffffff;
-}
-
-.id-highlight {
-    background-color: #38bdf8;
-    color: #0f172a;
-    padding: 4px 14px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-}
-
-/* =========================================================
-   Progress Bar & Academic Stats (Compact Dark-Navy Theme)
-   ========================================================= */
-.progress-wrapper {
-    background: linear-gradient(135deg, #0f172a, #1e3a8a);
-    border-left: 5px solid #38bdf8;
-    padding: 16px 20px;
-    border-radius: 12px;
-    margin-bottom: 16px;
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
-}
-
-.progress-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 10px;
-    color: #e2e8f0;
-}
-
-.progress-bar-bg {
-    width: 100%;
-    height: 10px;
-    background-color: rgba(255, 255, 255, 0.14);
-    border-radius: 999px;
-    overflow: hidden;
-}
-
-.progress-bar-fill {
-    width: 62%;
-    height: 100%;
-    background: linear-gradient(90deg, #38bdf8, #60a5fa);
-    border-radius: 999px;
-}
-
-.academic-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-}
-
-.stat-box {
-    background-color: #0f172a;
-    border: 1px solid rgba(56, 189, 248, 0.22);
-    border-top: 3px solid #38bdf8;
-    padding: 14px 16px;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-    transition: transform 0.2s ease;
+.progress-ring {
+  position: absolute;
+  transform: rotate(-90deg);
+  pointer-events: none;
+  z-index: 1;
 }
 
-.stat-box:hover {
-    transform: translateY(-2px);
+.progress-ring__circle {
+  stroke-dasharray: 415;
+  stroke-dashoffset: 415;
+  transition: stroke-dashoffset 0.1s linear;
 }
 
-.stat-title {
-    display: block;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-weight: 600;
-    color: #7dd3fc;
-    margin-bottom: 4px;
+.hold-button {
+  position: relative;
+  z-index: 5;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  border: 1px solid var(--border-glow);
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.2), rgba(16, 16, 24, 0.8));
+  color: var(--gold);
+  cursor: pointer;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s, box-shadow 0.25s;
 }
 
-.stat-number {
-    font-size: 0.98rem;
-    font-weight: 700;
-    color: #ffffff;
-}
-
-/* =========================================================
-   Courses Accordion & Tables (Unified Dark-Navy Dashboard)
-   ========================================================= */
-#courses.portal-section {
-    background-color: #f0f9ff;
-    border: 1px solid #bae6fd;
-    border-top: 4px solid #2563eb;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+.hold-wrapper.holding .hold-button {
+  transform: scale(0.92);
+  box-shadow: 0 0 36px rgba(244, 63, 94, 0.45);
 }
 
-.courses-accordion {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 22px;
+.hold-hint {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  min-height: 44px;
+  line-height: 1.5;
 }
 
-.year-accordion {
-    background: linear-gradient(145deg, #0f172a, #172554);
-    border: 1px solid rgba(56, 189, 248, 0.22);
-    border-left: 5px solid #38bdf8;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* ምዕራፍ 4፡ ደብዳቤው እና ጨዋታው */
+.final-card {
+  max-width: 430px;
+  padding: 22px 18px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  margin-top: 28px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(243, 213, 165, 0.25) transparent;
 }
 
-.year-accordion:hover {
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+/* የምዕራፍ 4 ንዑስ እይታዎች ፖፕ-አፕ አኒሜሽን */
+.s4-view.hidden {
+  display: none !important;
 }
 
-.year-summary {
-    padding: 18px 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    background-color: rgba(15, 23, 42, 0.55);
-    font-weight: 700;
-    font-size: 1rem;
-    color: #f8fafc;
-    list-style: none;
-    transition: background-color 0.2s ease;
+.pop-in {
+  animation: viewPopIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.year-summary::-webkit-details-marker {
-    display: none;
+@keyframes viewPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-.year-summary:hover {
-    background-color: rgba(37, 99, 235, 0.22);
+/* የቀናት ቆጣሪ ዲዛይን (4 ጎን ለጎን) */
+.time-counter {
+  background: rgba(243, 213, 165, 0.06);
+  border: 1px solid rgba(243, 213, 165, 0.18);
+  border-radius: 14px;
+  padding: 10px;
+  margin-bottom: 14px;
 }
 
-.year-accordion[open] .year-summary {
-    background-color: rgba(30, 58, 138, 0.45);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+.counter-label {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
 }
 
-.year-badge {
-    font-size: 0.76rem;
-    padding: 5px 14px;
-    border-radius: 999px;
-    font-weight: 700;
-    white-space: nowrap;
-    letter-spacing: 0.3px;
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
 }
 
-.active-badge {
-    background-color: #38bdf8;
-    color: #0f172a;
+.counter-item {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.done-badge {
-    background-color: rgba(16, 185, 129, 0.18);
-    color: #34d399;
-    border: 1px solid rgba(52, 211, 153, 0.4);
+.counter-item strong {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.2;
 }
 
-.table-container {
-    overflow-x: auto;
+.counter-item span {
+  font-size: 0.64rem;
+  color: var(--text-muted);
+  margin-top: 2px;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-    font-size: 0.9rem;
-}
-
-thead th {
-    background-color: rgba(15, 23, 42, 0.85);
-    color: #7dd3fc;
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    font-weight: 700;
-    padding: 13px 18px;
-    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
-    white-space: nowrap;
+.letter-box {
+  text-align: left;
+  background: rgba(0, 0, 0, 0.32);
+  padding: 16px;
+  border-radius: 18px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-th, td {
-    padding: 14px 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+.letter-box h3 {
+  font-size: 1.04rem;
+  margin-bottom: 10px;
+  color: var(--gold);
 }
 
-tbody tr:nth-child(even) {
-    background-color: rgba(255, 255, 255, 0.025);
+.letter-box p {
+  font-size: 0.87rem;
+  line-height: 1.72;
+  color: #cbd5e1;
+  margin-bottom: 10px;
 }
-
-tbody tr:hover {
-    background-color: rgba(56, 189, 248, 0.1);
+
+.letter-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* ደረጃ በደረጃ የሚገለጥ ጽሑፍ */
+.stage.active .fade-line {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: revealLine 0.8s ease forwards;
+  animation-delay: var(--delay, 0s);
 }
 
-/* Course Code */
-tbody td:nth-child(1) {
-    color: #38bdf8;
-    font-weight: 700;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.86rem;
-    white-space: nowrap;
-}
-
-/* Course Title */
-tbody td:nth-child(2) {
-    color: #ffffff;
-    font-weight: 500;
-}
+@keyframes revealLine {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.game-area {
+  padding: 8px 0 4px;
+}
 
-/* Credit Hours */
-tbody td:nth-child(3) {
-    text-align: center;
-    font-weight: 700;
-    color: #e2e8f0;
+.game-area.hidden {
+  display: none !important;
 }
 
-/* Semester */
-tbody td:nth-child(4) {
-    color: #94a3b8;
-    font-weight: 500;
-    white-space: nowrap;
+.game-area h4 {
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+  color: #f8fafc;
 }
 
-tfoot {
-    background-color: rgba(37, 99, 235, 0.2);
-    font-weight: 700;
-    color: #ffffff;
-    border-top: 1px solid rgba(56, 189, 248, 0.25);
+.buttons-arena {
+  position: relative;
+  width: 100%;
+  height: 156px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(243, 213, 165, 0.18);
+  border-radius: 20px;
+  overflow: hidden;
 }
 
-.badge-progress {
-    display: inline-flex;
-    align-items: center;
-    background-color: rgba(245, 158, 11, 0.16);
-    color: #fbbf24;
-    border: 1px solid rgba(251, 191, 36, 0.4);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 0.76rem;
-    font-weight: 700;
-    white-space: nowrap;
+.btn-success {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  z-index: 10;
+  white-space: nowrap;
+  padding: 12px 24px;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
 }
 
-.badge-completed {
-    display: inline-flex;
-    align-items: center;
-    background-color: rgba(16, 185, 129, 0.16);
-    color: #34d399;
-    border: 1px solid rgba(52, 211, 153, 0.4);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 0.76rem;
-    font-weight: 700;
-    white-space: nowrap;
+.btn-danger {
+  position: absolute;
+  top: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(39, 39, 42, 0.9);
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 5;
+  white-space: nowrap;
+  padding: 12px 22px;
+  transition: top 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              left 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.cumulative-summary {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(135deg, #0f172a, #1e3a8a);
-    border-left: 5px solid #38bdf8;
-    color: #e2e8f0;
-    padding: 16px 24px;
-    border-radius: 12px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+.celebration-box {
+  padding: 20px 16px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(243, 213, 165, 0.08));
+  border: 1px solid rgba(243, 213, 165, 0.3);
+  border-radius: 20px;
 }
 
-.cumulative-summary strong {
-    color: #38bdf8;
-    font-size: 1.08rem;
-    font-weight: 800;
+.celebration-box.hidden,
+#celebration-header.hidden {
+  display: none !important;
 }
 
-/* =========================================================
-   Reading Materials & Resources (Vibrant Gradient Cards)
-   ========================================================= */
-#materials.portal-section {
-    background-color: #ecfdf5;
-    border-top: 4px solid #0d9488;
+.celebration-icon {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
 }
 
-.material-grid,
-.materials-grid {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
+.celebration-box h4 {
+  color: var(--gold);
+  font-size: 1.1rem;
+  margin-bottom: 8px;
 }
 
-.material-item a {
-    display: flex;
-    flex-direction: column;
-    border-radius: 16px;
-    padding: 24px 20px;
-    text-decoration: none;
-    height: 100%;
-    color: #ffffff;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+.celebration-box p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #e2e8f0;
 }
 
-.material-item a:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.22);
+/* የኮሜንት መጻፊያ ዲዛይን */
+.comment-form {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.material-item:nth-child(1) a {
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+.comment-form.hidden {
+  display: none;
 }
 
-.material-item:nth-child(2) a {
-    background: linear-gradient(135deg, #059669, #10b981);
+.comment-form textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.42);
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-.material-item:nth-child(3) a {
-    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+.comment-form textarea::placeholder {
+  color: #94a3b8;
 }
 
-.material-item:nth-child(4) a {
-    background: linear-gradient(135deg, #ea580c, #d97706);
+.comment-form textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(243, 213, 165, 0.14);
 }
 
-.material-item:nth-child(5) a {
-    background: linear-gradient(135deg, #e11d48, #be123c);
+.btn-comment {
+  padding: 12px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border-glow);
+  background: rgba(243, 213, 165, 0.14);
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
 }
 
-.material-item:nth-child(6) a {
-    background: linear-gradient(135deg, #0284c7, #0369a1);
+.btn-comment:hover {
+  background: rgba(243, 213, 165, 0.24);
 }
 
-.mat-badge {
-    display: inline-block;
-    align-self: flex-start;
-    background-color: rgba(255, 255, 255, 0.2);
-    color: #ffffff;
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 5px 12px;
-    border-radius: 8px;
-    margin-bottom: 14px;
-    backdrop-filter: blur(4px);
+.btn-comment:active {
+  transform: scale(0.98);
 }
 
-.material-item h3 {
-    color: #ffffff;
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-bottom: 8px;
+.btn-comment:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
-.material-item p {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 0.88rem;
-    line-height: 1.5;
+.comment-sent {
+  margin-top: 16px;
+  color: #6ee7b7;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
-/* =========================================================
-   Contact & Academic Support (Amber Accent + Dark Card)
-   ========================================================= */
-#contact.portal-section {
-    background-color: #fffbeb;
-    border-top: 4px solid #d97706;
+.comment-sent.hidden {
+  display: none;
 }
 
-.contact-card {
-    background: linear-gradient(135deg, #0f172a, #1e293b);
-    border-left: 5px solid #f59e0b;
-    border-radius: 12px;
-    padding: 28px 30px;
-    text-align: left;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+/* ከስክሪን ጫፍ እስከ ስክሪን ጫፍ የሚታይ ቦልድ የቀልድ ባነር */
+#toast-container {
+  position: fixed;
+  top: 58px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: 0 10px;
+  z-index: 9999;
+  pointer-events: none;
 }
 
-.contact-card p {
-    color: #e2e8f0;
-    margin-bottom: 20px;
-    font-size: 0.96rem;
-    line-height: 1.6;
+.toast {
+  width: 100%;
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.96), rgba(159, 18, 57, 0.96));
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  border: 1.5px solid #fde68a;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
+  animation: bannerDrop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.email-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background-color: #f59e0b;
-    color: #0f172a;
-    text-decoration: none;
-    padding: 12px 24px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
-    transition: background-color 0.2s ease, transform 0.2s ease;
+@keyframes bannerDrop {
+  from { opacity: 0; transform: translateY(-14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.email-link:hover {
-    background-color: #fbbf24;
-    transform: translateY(-2px);
+
+/* ==========================================
+   የሙዚቃ ማጫወቻ አኒሜሽን (Music Finale Card)
+   ========================================== */
+.music-finale-card {
+  margin-top: 4px;
+  padding: 18px 16px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(16, 16, 26, 0.85), rgba(244, 63, 94, 0.08));
+  border: 1px solid rgba(243, 213, 165, 0.28);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  animation: musicCardIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* =========================================================
-   Footer
-   ========================================================= */
-.portal-footer {
-    background-color: var(--sidebar-bg);
-    color: #94a3b8;
-    text-align: center;
-    padding: 18px 20px;
-    font-size: 0.88rem;
+.music-finale-card.hidden {
+  display: none;
 }
 
-/* =========================================================
-   Tab Switching & Active Sidebar Link
-   ========================================================= */
-.portal-section {
-    display: none;
+@keyframes musicCardIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.portal-section.active {
-    display: block;
-    animation: fadeIn 0.25s ease;
+.sent-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 5px 12px;
+  border-radius: 99px;
+  margin-bottom: 16px;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
+.player-visual {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
 }
 
-.sidebar-nav a.active {
-    background-color: var(--primary-blue);
-    color: #ffffff;
+.vinyl-wrap {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.sidebar-nav a:focus {
-    outline: none;
+.vinyl-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.45), transparent 70%);
+  animation: vinylPulse 2s infinite ease-in-out;
 }
 
-/* =========================================================
-   Responsive Design (ስልክ፣ ታብሌት እና ጠባብ ስክሪን)
-   ========================================================= */
-.table-container {
-    width: 100%;
-    overflow-x: hidden; /* ወደ ጎን ስክሮልን ሙሉ በሙሉ ያጠፋል */
+@keyframes vinylPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.6; }
+  50% { transform: scale(1.12); opacity: 1; }
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-    font-size: 0.78rem; /* የሰንጠረዡን ጽሁፍ መጠን ያሳንሳል */
+.vinyl-disc {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      #14141c 0px,
+      #14141c 2px,
+      #232332 3px,
+      #14141c 4px
+    );
+  border: 1.5px solid rgba(243, 213, 165, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spinVinyl 6s linear infinite;
 }
 
-thead th {
-    background-color: rgba(15, 23, 42, 0.85);
-    color: #7dd3fc;
-    font-size: 0.65rem; /* የራስጌውን ጽሁፍ ያሳንሳል */
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    font-weight: 700;
-    padding: 10px 6px; /* የጎን ክፍተትን ያጠባል */
-    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
-    white-space: normal; /* ረጅም ራስጌ ከሆነ ወደ ታች እንዲወርድ ይፈቅዳል */
+.vinyl-center {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--rose));
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-th, td {
-    padding: 10px 6px; /* የጎን ክፍተትን ከ18px ወደ 6px ዝቅ ያደርጋል */
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+.vinyl-hole {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #06060a;
 }
 
-/* Course Code */
-tbody td:nth-child(1) {
-    color: #38bdf8;
-    font-weight: 700;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.76rem;
-    white-space: nowrap;
+@keyframes spinVinyl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-/* Course Title */
-tbody td:nth-child(2) {
-    color: #ffffff;
-    font-weight: 500;
-    white-space: normal; /* ረጅም የኮርስ ስም ሲሆን ወደ ታች እንዲታጠፍ */
-    line-height: 1.3;
+.player-info {
+  flex: 1;
+  min-width: 0;
 }
 
-/* Credit Hours */
-tbody td:nth-child(3) {
-    text-align: center;
-    font-weight: 700;
-    color: #e2e8f0;
+.track-name {
+  color: #ffffff !important;
+  font-size: 0.94rem !important;
+  font-weight: 700;
+  line-height: 1.3 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Semester */
-tbody td:nth-child(4) {
-    color: #94a3b8;
-    font-weight: 500;
-    font-size: 0.74rem;
-    white-space: nowrap;
+.track-artist {
+  color: var(--gold) !important;
+  font-size: 0.78rem !important;
+  margin-bottom: 8px;
 }
 
-.badge-progress,
-.badge-completed {
-    padding: 3px 7px;
-    font-size: 0.68rem; /* የ Status ባጁን መጠን ያሳንሳል */
-    white-space: nowrap;
+.wave-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
 }
 
-@media (max-width: 768px) {
-    .dashboard-container {
-        flex-direction: column;
-    }
+.wave-bars i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--gold), var(--rose));
+  transform-origin: bottom;
+  animation: waveDance 1.1s infinite ease-in-out;
+}
 
-    .sidebar {
-        width: 100%;
-        height: auto;
-        position: static;
-        padding: 18px 15px;
-    }
+.wave-bars i:nth-child(odd) { animation-duration: 0.85s; }
+.wave-bars i:nth-child(3n) { animation-duration: 1.25s; }
+.wave-bars i:nth-child(1) { animation-delay: 0.05s; }
+.wave-bars i:nth-child(2) { animation-delay: 0.22s; }
+.wave-bars i:nth-child(3) { animation-delay: 0.40s; }
+.wave-bars i:nth-child(4) { animation-delay: 0.12s; }
+.wave-bars i:nth-child(5) { animation-delay: 0.55s; }
+.wave-bars i:nth-child(6) { animation-delay: 0.28s; }
+.wave-bars i:nth-child(7) { animation-delay: 0.65s; }
+.wave-bars i:nth-child(8) { animation-delay: 0.18s; }
+.wave-bars i:nth-child(9) { animation-delay: 0.48s; }
+.wave-bars i:nth-child(10) { animation-delay: 0.08s; }
+.wave-bars i:nth-child(11) { animation-delay: 0.36s; }
+.wave-bars i:nth-child(12) { animation-delay: 0.60s; }
+.wave-bars i:nth-child(13) { animation-delay: 0.25s; }
+.wave-bars i:nth-child(14) { animation-delay: 0.50s; }
+.wave-bars i:nth-child(15) { animation-delay: 0.15s; }
+.wave-bars i:nth-child(16) { animation-delay: 0.42s; }
 
-    .sidebar-brand {
-        padding-bottom: 12px;
-        margin-bottom: 12px;
-    }
+@keyframes waveDance {
+  0%, 100% { transform: scaleY(0.2); opacity: 0.6; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
 
-    .sidebar-nav ul {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-    }
+.player-visual.paused .vinyl-disc,
+.player-visual.paused .vinyl-glow {
+  animation-play-state: paused;
+}
 
-    .sidebar-nav a {
-        padding: 8px 12px;
-        font-size: 0.85rem;
-    }
+.player-visual.paused .wave-bars i {
+  animation: none;
+  transform: scaleY(0.18);
+  opacity: 0.4;
+  transition: transform 0.3s ease;
+}
 
-    .main-content {
-        padding: 20px 15px;
-    }
+.player-toggle-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-glow);
+  background: rgba(243, 213, 165, 0.12);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s, transform 0.2s;
+}
 
-    .portal-header {
-        flex-direction: column;
-        text-align: center;
-        gap: 14px;
-        padding: 22px 18px;
-    }
+.player-toggle-btn:hover {
+  background: rgba(243, 213, 165, 0.24);
+}
 
-    .portal-section {
-        padding: 20px 16px;
-    }
+.player-toggle-btn:active {
+  transform: scale(0.92);
+}
 
-    .section-header h2 {
-        font-size: 1.15rem;
-    }
+.player-toggle-btn svg.hidden {
+  display: none;
+}
 
-    .section-header p {
-        font-size: 0.85rem;
-    }
+.player-progress-wrap {
+  margin-top: 14px;
+}
 
-    .profile-container {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 16px;
-    }
+.progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
 
-    .profile-photo-box {
-        flex: 1 1 100%;
-        width: 100%;
-        padding: 20px 16px;
-    }
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--gold), var(--rose));
+  transition: width 0.25s linear;
+}
 
-    .profile-img {
-        width: 105px;
-        height: 105px;
-        margin-bottom: 10px;
-    }
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
 
-    .profile-details-box {
-        padding: 8px 18px;
-    }
+/* የመጀመሪያ ደብዳቤ ፎቶ ቁልፍ እና ፖፕ-አፕ */
+.memory-pill-wrap {
+  margin: 10px 0 4px;
+  display: flex;
+  justify-content: center;
+}
 
-    .detail-row {
-        padding: 12px 0;
-    }
+.memory-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(243, 213, 165, 0.35);
+  background: rgba(243, 213, 165, 0.08);
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
 
-    .detail-label {
-        width: 130px;
-        font-size: 0.85rem;
-    }
+.memory-pill-btn:hover {
+  background: rgba(243, 213, 165, 0.16);
+  transform: translateY(-1px);
+}
 
-    .detail-value {
-        font-size: 0.9rem;
-    }
+.letter-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
 
-    .academic-stats {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
+.letter-modal.hidden {
+  display: none;
+}
 
-    .stat-box {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        text-align: left;
-        padding: 12px 16px;
-        border-top: 1px solid rgba(56, 189, 248, 0.22);
-        border-left: 4px solid #38bdf8;
-    }
+.letter-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+}
 
-    .stat-title {
-        margin-bottom: 0;
-    }
+.letter-modal-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 440px;
+  max-height: 82vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  background: #12121a;
+  border: 1px solid rgba(243, 213, 165, 0.3);
+  padding: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
 
-    .year-summary {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-    }
+.letter-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.84rem;
+  color: var(--gold);
+  font-weight: 600;
+}
 
-    .cumulative-summary {
-        flex-direction: column;
-        text-align: center;
-        gap: 6px;
-    }
+.modal-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1;
+}
 
-    .contact-card {
-        padding: 22px 18px;
-    }
+.first-letter-img {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  border-radius: 12px;
 }
