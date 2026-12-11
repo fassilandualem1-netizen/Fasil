@@ -1,557 +1,275 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="am">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <title>Student Academic Portal | Abenezer Eshetu</title>
-   <link rel="icon" type="image/png" href="admas-logo.png">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ለአንድ ሰው ብቻ</title>
+  <meta property="og:title" content="ለአንድ ሰው ብቻ" />
+  <meta property="og:description" content="ለመክፈት ሚስጥራዊውን ስም አስገቢ..." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
-    <!--main page-wrapper-->
-    <div class="page-wrapper">
 
-        <!-- its contain sidebar menu and main page in parallel-->
-        <div class="dashboard-container">
+  <!-- ቋሚ የከዋክብት እና የርችት ዳራ -->
+  <canvas id="bg-canvas"></canvas>
 
+  <!-- ለስላሳ የብርሃን ቀለማት -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
 
-            <aside class="sidebar">
-                <div class="sidebar-brand">
-                    <i class="fa fas-Univrsity"></i>
-                    <h2>🎓 Academic Portal</h2>
-                    <span>Admas University</span>
-                </div>
+  <!-- 2ቱ ዘፈኖች -->
+  <audio id="song1" src="assets/and-kal.mp3" loop preload="auto"></audio>
+  <audio id="song2" src="assets/betam-new.mp3" loop preload="auto"></audio>
 
-                <!--hayperlink menu -->
-                <nav class="sidebar-nav">
-                    <ul>
-                        <li><a href="#profile"><i class="fas fa-user-graduate"></i>Student Profile</a></li>
-                        <li><a href="#courses"><i class="fas fa-book-open"></i>Course Information</a></li>
-                        <li><a href="#materials"><i class="fas fa-layer-group"></i>Reading Materials</a></li>
-                        <li><a href="#contact"><i class="fas fa-envelope"></i>Contact &amp; Support</a></li>
-                    </ul>
-                </nav>
-            </aside>
-
-            <!--main content area-->
-            <main class="main-content">
-                <header class="portal-header">
-                    <div class="header-info">
-                        <h1>Welcome, Abenezer Eshetu</h1>
-                        <p>Department of Computer Science &bull; Academic Year 2026</p>
-
-                    </div>
-                    <div class="header-status">
-                        <span class="status-badge"><i class="fas fa-check-circle"></i> Active Regular Student</span>
-                    </div>
-                </header>
-
-
-                <section id="profile" class="portal-section">
-                    <div class="section-header">
-                        <h2><i class="fas fa-id-card"></i> Student Profile</h2>
-                        <p>Official student identification, academic standing, and degree progress information.</p>
-                    </div>
-                    <div class="profile-container">
-                        <div class="profile-photo-box">
-                            <img src="profile.jpg" alt="Abenezer Eshetu Profile" class="profile-img">
-                            <h3>Abenezer Eshetu</h3>
-                            <span class="student-role">B.Sc. in Computer Science</span>
-                        </div>
-                        <div class="profile-details-box">
-                            <div class="detail-row">
-                                <span class="detail-label">Student ID:</span>
-                                <span class="detail-value id-highlight">0134/25</span>
-                            </div>
-                            <div class="detail-row">
-                                <span class="detail-label">Full Name:</span>
-                                <span class="detail-value">Abenezer Eshetu</span>
-                            </div>
-                            <div class="detail-row">
-                                <span class="detail-label">Department:</span>
-                                <span class="detail-value">Computer Science</span>
-                            </div>
-                            <div class="detail-row">
-                                <span class="detail-label">Academic Year:</span>
-                                <span class="detail-value">3rd Year (undergraduate)</span>
-                            </div>
-                            <div class="detail-row">
-                                <span class="detail-label">Current Semester:</span>
-                                <span class="detail-value">Semester I</span>
-                            </div>
-                            <div class="detail-row">
-                                <span class="detail-label">Institution:</span>
-                                <span class="detail-value">Admas University</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="progress-wrapper">
-                        <div class="progress-header">
-                            <span><strong>Degree Completion Progress</strong> (Year I &ndash; Year III sem I)</span>
-                            <span><strong>92 / 148 Credits</strong> (62%)</span>
-                        </div>
-                        <div class="progress-bar-bg">
-                            <div class="progress-bar-fill"></div>
-                        </div>
-                    </div>
-
-                    <div class="academic-stats">
-                        <div class="stat-box">
-                            <span class="stat-title">Completed Courses</span>
-                            <span class="stat-number">24 Courses (73 Credits)</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-title">Current Semester</span>
-                            <span class="stat-number">6 Courses (19 Credits)</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-title">Academic Standing</span>
-                            <span class="stat-number">Good Standing</span>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="courses" class="portal-section">
-                    <div class="section-header">
-                        <h2><i class="fas fa-table"></i> Course Information &amp; Academic Record</h2>
-                        <p></p>Year I – Year III curriculum overview. Select any year to view courses.</p>
-                    </div>
-
-
-                    <div class="courses-accordion">
-                        <details class="year-accordion" open>
-                            <summary class="year-summary current-year">
-                                <span><i class="fas fa-graduation-cap"></i> Year III &ndash; Computer Science
-                                    (Current Year)</span>
-                                <span class="year-badge active-badge">19 Credits &bull; In Progress</span>
-                            </summary>
-
-                            <div class="table-container">
-                                <table>
-                                    <thead>
-
-                                        <tr>
-                                            <th>Course Code</th>
-                                            <th>Course Title</th>
-                                            <th>Credit Hours</th>
-                                            <th>Semester</th>
-                                            <th>Status</th>
-                                        </tr>
-                                    </thead>
-
-                                    <tbody>
-                                        <tr>
-                                            <td><strong>CS301</strong></td>
-                                            <td>Advanced Java Programming</td>
-                                            <td>3</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-progress">In Progress</span></td>
-                                        </tr>
-
-                                        <tr>
-                                            <td><strong>CS302</strong></td>
-                                            <td>Advanced Database Management Systems</td>
-                                            <td>3</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-progress">In Progress</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>CS303</strong></td>
-                                            <td>Operating Systems</td>
-                                            <td>3</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-progress">In Progress</span></td>
-                                        </tr>
-
-                                        <tr>
-                                            <td><strong>CS304</strong></td>
-                                            <td>Software Engineering</td>
-                                            <td>4</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-progress">In Progress</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>CS305</strong></td>
-                                            <td>Internet Programming</td>
-                                            <td>3</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-progress">In Progress</span></td>
-                                        </tr>
-
-                                        <tr>
-                                            <td><strong>CS306</strong></td>
-                                            <td>Formal Language &amp; Automata Theory</td>
-                                            <td>3</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-progress">In Progress</span></td>
-                                        </tr>
-
-
-
-                                    </tbody>
-
-                                    <tfoot>
-                                        <tr>
-                                            <td colspan="2">Year III (Semester I) Subtotal</td>
-                                            <td colspan="3">19 Credit Hours</td>
-                                        </tr>
-                                    </tfoot>
-
-
-                                </table>
-                            </div>
-                        </details>
-
-                        <details class="year-accordion">
-                            <summary class="year-summary">
-                                <span><i class="fas fa-laptop-code"></i> Year II &mdash; Core Computer Science</span>
-                                <span class="year-badge done-badge">36 Credits &bull; Completed</span>
-                            </summary>
-                            <div class="table-container">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>Course Code</th>
-                                            <th>Course Title</th>
-                                            <th>Credit Hours</th>
-                                            <th>Semester</th>
-                                            <th>Status</th>
-                                        </tr>
-                                    </thead>
-
-                                    <tbody>
-                                        <tr>
-                                            <td><strong>CoSc201</strong></td>
-                                            <td>Fundamentals of programming I</td>
-                                            <td>3</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-
-                                        <tr>
-                                            <td><strong>CoSc202</strong></td>
-                                            <td>Digital Logic Design</td>
-                                            <td>3</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-
-                                        <tr>
-                                            <td><strong>CoSc203</strong></td>
-                                            <td>Discrete Mathematics &amp; Combinatorics</td>
-                                            <td>3</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-
-                                        <tr>
-                                            <td><strong>CoSc204</strong></td>
-                                            <td>Fundamentals of Database Systems</td>
-                                            <td>4</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-
-                                        <tr>
-                                            <td><strong>CoSc205</strong></td>
-                                            <td>Linear Algebra</td>
-                                            <td>3</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-
-                                        <tr>
-                                            <td><strong>CoSc2052</strong></td>
-                                            <td>Global Trends</td>
-                                            <td>2</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-
-                                        <tr>
-                                            <td><strong>CoSc2022</strong></td>
-                                            <td>Object-Oriented Programming (Java)</td>
-                                            <td>4</td>
-                                            <td>Semester II</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>CoSc2032</strong></td>
-                                            <td>Data Structures &amp; Algorithms</td>
-                                            <td>4</td>
-                                            <td>Semester II</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>CoSc2042</strong></td>
-                                            <td>Computer Organization &amp; Architecture</td>
-                                            <td>3</td>
-                                            <td>Semester II</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>CoSc2052</strong></td>
-                                            <td>Data Communication &amp; Computer Networking</td>
-                                            <td>4</td>
-                                            <td>Semester II</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>CoSc2062</strong></td>
-                                            <td>System Analysis and Design</td>
-                                            <td>3</td>
-                                            <td>Semester II</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-
-
-                                    </tbody>
-
-                                    <tfoot>
-
-                                        <tr>
-
-                                            <td colspan="2">Year II total Credit Hours (Sem I :18 | Sem II :18)</td>
-
-                                            <td colspan="3">36 Credit Hours (Completed)</td>
-
-                                        </tr>
-
-                                    </tfoot>
-                                </table>
-                            </div>
-                        </details>
-                        <details class="year-accordion">
-                            <summary class="year-summary">
-                                <span><i class="fas fa-book"></i> Year I &mdash; Freshman &amp; Foundation
-                                    Courses</span>
-                                <span class="year-badge done-badge">37 Credits &bull; Completed</span>
-                            </summary>
-                            <div class="table-container">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>Course Code</th>
-                                            <th>Course Title</th>
-                                            <th>Credit Hours</th>
-                                            <th>Semester</th>
-                                            <th>Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td><strong>Eng1011</strong></td>
-                                            <td>Cummunicative English Language Skills</td>
-                                            <td>3</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Phy1012</strong></td>
-                                            <td>General Physics</td>
-                                            <td>3</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Math1013</strong></td>
-                                            <td>Mathematics for Natural Sciences</td>
-                                            <td>3</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Psyc1014</strong></td>
-                                            <td>General Psychology</td>
-                                            <td>3</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>LoCT1015</strong></td>
-                                            <td>Critical Thinking &amp; Logic</td>
-                                            <td>3</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>GeES1016</strong></td>
-                                            <td>Geography of Ethiopia and the Horn </td>
-                                            <td>3</td>
-                                            <td>Semester I</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Eng1012</strong></td>
-                                            <td>Communication EnglishLanguage Skills II</td>
-                                            <td>3</td>
-                                            <td>Semester II</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Anth1013</strong></td>
-                                            <td>Social Anthropology</td>
-                                            <td>2</td>
-                                            <td>Semester II</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>MCi1014</strong></td>
-                                            <td>Moral and Civic Education</td>
-                                            <td>2</td>
-                                            <td>Semester II</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>EMTe1015</strong></td>
-                                            <td>Introduction to Emerging Technologies</td>
-                                            <td>3</td>
-                                            <td>Semester II</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>ENTR1016</strong></td>
-                                            <td>Entrepreneurship</td>
-                                            <td>3</td>
-                                            <td>Semester II</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>STAT1017</strong></td>
-                                            <td>Introduction to Statistics</td>
-                                            <td>3</td>
-                                            <td>Semester II</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>CoSc1018</strong></td>
-                                            <td>Fundamentals of Programming I (c++)</td>
-                                            <td>3</td>
-                                            <td>Semester II</td>
-                                            <td><span class="badge-completed">Completed</span></td>
-                                        </tr>
-                                    </tbody>
-                                    <tfoot>
-                                        <tr>
-                                            <td colspan="2">Year I total credit hours(sem I:18 | sem II:19)</td>
-                                            <td colspan="3">37 Credit Hours </td>
-                                        </tr>
-                                    </tfoot>
-                                </table>
-                            </div>
-                        </details>
-                    </div>
-                    <div class="cumulative-summary">
-                        <span>Cumulative Registered Credits (Year I &ndash; Year III Sem I):</span>
-                        <strong>92 Credit Hours (62%)</strong>
-                    </div>
-                </section>
-                <section id="materials" class="portal-section">
-                    <div class="section-header">
-                        <h2><i class="fas fa-layer-group"></i> Reading Materials &amp; Course Resources</h2>
-                        <p>Recommended academic references, documentation, and video lectures for Computer Science
-                            courses.</p>
-                    </div>
-
-                    <ul class="materials-grid">
-                        <li class="material-item">
-                            <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">
-                                <span class="mat-badge">Internet Programming</span>
-                                <h3>MDN Web Docs</h3>
-                                <p>Official documentation and guides for HTML5, CSS3, JavaScript, and modern web
-                                    standards.</p>
-                            </a>
-                        </li>
-
-                        <li class="material-item">
-                            <a href="https://www.geeksforgeeks.org/computer-science-fundamentals/computer-science-tutorials/"
-                                target="_blank" rel="noopener noreferrer">
-                                <span class="mat-badge">Java &amp; OS</span>
-                                <h3>GeeksforGeeks CS Portal</h3>
-                                <p>Comprehensive lecture notes on Operating Systems, Advanced Java, and core CS
-                                    concepts.</p>
-                            </a>
-                        </li>
-
-                        <li class="material-item">
-                            <a href="https://www.w3schools.com/sql/" target="_blank" rel="noopener noreferrer">
-                                <span class="mat-badge">ADBMS</span>
-                                <h3>W3Schools SQL &amp; Database</h3>
-                                <p>Interactive SQL tutorials, relational database design, normalization, and query
-                                    optimization.</p>
-                            </a>
-                        </li>
-
-                        <li class="material-item">
-                            <a href="https://www.coursera.org/browse/computer-science/software-development"
-                                target="_blank" rel="noopener noreferrer">
-                                <span class="mat-badge">Software Engineering</span>
-                                <h3>Coursera Software Engineering</h3>
-                                <p>Structured courses on SDLC, Agile methodologies, UML modeling, and system
-                                    architecture.</p>
-                            </a>
-                        </li>
-
-                        <li class="material-item">
-                            <a href="https://www.youtube.com/@freecodecamp" target="_blank" rel="noopener noreferrer">
-                                <span class="mat-badge">Data Structures</span>
-                                <h3>freeCodeCamp YouTube CS</h3>
-                                <p> lectures on Data Structures, Algorithms, C++, and problem-solving.
-                                </p>
-                            </a>
-                        </li>
-
-                        <li class="material-item">
-                            <a href="https://www.tutorialspoint.com/automata_theory/index.htm" target="_blank"
-                                rel="noopener noreferrer">
-                                <span class="mat-badge">Automata Theory</span>
-                                <h3>TutorialsPoint Automata</h3>
-                                <p>Step-by-step guides on Finite Automata (DFA/NFA), Context-Free Grammars, and Turing
-                                    Machines.</p>
-                            </a>
-                        </li>
-                    </ul>
-                </section>
-                <section id="contact" class="portal-section">
-                    <div class="section-header">
-                        <h2><i class="fas fa-envelope"></i>Contact &amp; Academic Support</h2>
-                        <p>Reach out for any academic inquiries or course-related communication.</p>
-                    </div>
-                    <div class="contact-container">
-                        <div class="contact-card">
-                            <p>For any questions regarding coursework, group assignments, or academic records, please
-                                send
-                                an email directly: </p>
-                            <div class="email-action">
-                                <a href="mailto:fassilandualem1@gmail.com" class="email-link">
-                                    <i class="fas fa-envelope-open-text"></i> fassilandualem1@gmail.com
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-
-
-            </main>
-        </div>
-        <footer class="portal-footer">
-            <p>&copy; 2026 Student Academic Portal &mdash; Department of Computer Science, Admas University.</p>
-        </footer>
+  <!-- ከላይ የሚታይ የጉዞ አመልካች እና የሙዚቃ መቆጣጠሪያ -->
+  <header class="top-bar">
+    <div class="step-dots" id="step-dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
     </div>
 
+    <button id="audio-pill" class="audio-pill hidden" aria-label="የድምፅ መቆጣጠሪያ">
+      <span class="eq-bars" id="eq-bars">
+        <i></i><i></i><i></i>
+      </span>
+      <span id="audio-title">ሚካኤል በላይነህ - አንድ ቃል</span>
+    </button>
+  </header>
 
-    <script src="script.js"></script>
-</body>
-</body>
+  <!-- ትንንሽ ፖፕ-አፕ መልዕክቶች -->
+  <div id="toast-container"></div>
 
+  <!-- =========================================================
+       ምዕራፍ 1፡ ሚስጥራዊው መግቢያ (Secret Gate)
+       ========================================================= -->
+  <section id="stage-1" class="stage active">
+    <div class="glass-card gate-card">
+      <div class="icon-ring">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+
+      <span class="eyebrow">የግል ገጽ</span>
+      <h1>ለአንድ ሰው ብቻ</h1>
+      <p class="subtitle">ይህ ገጽ የተዘጋጀው ለአንቺ ብቻ ነው። ለመክፈት እኔ ብቻ የምጠራሽን ልዩ ስም አስገቢ፦</p>
+      
+      <form id="unlock-form" autocomplete="off">
+        <div class="input-wrapper" id="input-wrapper">
+          <input 
+            type="text" 
+            id="secret-input" 
+            placeholder="ስሙን እዚህ ጋር ጻፊ..." 
+            required 
+          />
+        </div>
+        <p id="error-msg" class="error-text hidden">ትክክል አይደለም... እስኪ ቆም ብለሽ አስታውሺው፤ እኔ ብቻ ምን ብዬ ነበር የምጠራሽ? 😉</p>
+        <button type="submit" class="btn-primary">ክፈቺው</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ምዕራፍ 2፡ በራሱ የሚቀያየር የትዝታ እና የልብ ፓርቲክሎች
+       ========================================================= -->
+  <section id="stage-2" class="stage hidden">
+    <canvas id="particle-canvas"></canvas>
+    
+    <div class="canvas-overlay" style="justify-content: flex-end;">
+      <div class="bottom-caption">
+        <p class="nostalgia-line">ከ8 ወር በላይ በዝምታ ቢያልፍም፣ ይህን ዘፈን ስሰማ ግን ሁሌም ትዝ ትይኛለሽ።</p>
+        <button id="to-stage-3-btn" class="btn-primary">ቀጥዪ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ምዕራፍ 3፡ ልብሽን ካልከፈትሽው አይከፈትም (Hold-to-Unlock)
+       ========================================================= -->
+  <section id="stage-3" class="stage hidden">
+    <div class="glass-card hold-card">
+      <span class="eyebrow">ሚስጥራዊ መልዕክት</span>
+      <h2>ልብሽን ካልከፈትሽው አይከፈትም</h2>
+      <p class="subtitle">ውስጡ ያለውን ሚስጥር ለማየት ከታች ያለውን ምልክት ሳትለቂ ተጭነሽ ያዢው።</p>
+
+      <div class="hold-wrapper" id="hold-wrapper">
+        <div class="hold-ripple"></div>
+        <svg class="progress-ring" width="152" height="152">
+          <circle class="progress-ring__bg" stroke="rgba(255,255,255,0.08)" stroke-width="4" fill="transparent" r="66" cx="76" cy="76"/>
+          <circle id="progress-circle" class="progress-ring__circle" stroke="url(#grad)" stroke-width="4.5" stroke-linecap="round" fill="transparent" r="66" cx="76" cy="76"/>
+          <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f3d5a5" />
+              <stop offset="100%" stop-color="#f43f5e" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <button id="hold-btn" class="hold-button" aria-label="ተጭነሽ ያዢው">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+        </button>
+      </div>
+      
+      <p id="hold-status" class="hold-hint">ጣትሽን መሃል ላይ ተጭነሽ ያዢው።</p>
+    </div>
+  </section>
+
+  <!-- =========================================================-->
+       ምዕራፍ 4፡ ዋናው መልዕክት፣ ጨዋታው እና የሙዚቃ ማጫወቻው
+ <section id="stage-4" class="stage hidden">
+    <div class="glass-card final-card">
+
+      <!-- እይታ 1፡ ቆጣሪው + ደብዳቤው + የመጀመሪያ ደብዳቤ ቁልፍ -->
+      <div id="s4-letter-view" class="s4-view">
+        <div class="time-counter fade-line" style="--delay: 0.1s">
+          <span class="counter-label">ለመጨረሻ ጊዜ ካወራን...</span>
+          <div class="counter-grid">
+            <div class="counter-item">
+              <strong id="cnt-days">0</strong>
+              <span>ቀናት</span>
+            </div>
+            <div class="counter-item">
+              <strong id="cnt-hours">0</strong>
+              <span>ሰዓታት</span>
+            </div>
+            <div class="counter-item">
+              <strong id="cnt-mins">0</strong>
+              <span>ደቂቃዎች</span>
+            </div>
+            <div class="counter-item">
+              <strong id="cnt-secs">0</strong>
+              <span>ሰከንዶች</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="letter-box">
+          <h3 class="fade-line" style="--delay: 0.4s">ሰላም ሃይማኖት (እሙጡጡዬ)፣</h3>
+          <p class="fade-line" style="--delay: 0.8s">
+            እንዴት ነሽ? ሳናወራ ከ8 ወር በላይ ቢያልፍም፣ ትዝታሽ ግን አብሮኝ አለ። ይህን ገጽ ያዘጋጀሁት ያለፈውን ነገር ለመቀስቀስ ወይም ጫና ለመፍጠር አይደለም፤ አብረን ያሳለፍናቸው መልካም ጊዜያት ሁሌም በጥሩ ስሜት ስለሚታወሱኝ እና ፈገግ ስለሚያሰኙኝ ብቻ ነው።
+          </p>
+          <p class="fade-line" style="--delay: 1.3s">
+            ባለሽበት ሁሉ ደስተኛ እና ስኬታማ እንድትሆኚ ከልብ እመኝልሻለሁ። ከመውጣትሽ በፊት ግን አንድ ቀላል ጥያቄ ብቻ ልጠይቅሽ።
+          </p>
+        </div>
+
+        <div class="memory-pill-wrap fade-line" style="--delay: 1.7s">
+          <button type="button" id="open-first-letter-btn" class="memory-pill-btn">
+            <span>📜</span>
+            <span>Dec 21, 23:59 — የመጀመሪያው ደብዳቤሽ turn point in my life</span>
+          </button>
+        </div>
+
+        <button type="button" id="to-question-btn" class="btn-primary fade-line" style="--delay: 2.0s; margin-top: 14px;">
+          ጥያቄውን እይ
+        </button>
+      </div>
+
+      <!-- እይታ 2፡ ጥያቄው ብቻውን (ደብዳቤው ሲጠፋ ፖፕ-አፕ የሚሆን) -->
+      <div id="game-area" class="game-area s4-view pop-in hidden">
+        <span class="eyebrow">አንድ ቀላል ጥያቄ</span>
+        <h4>እሙጡጡዬ፣ አሁንም ተናደሽብኛል?</h4>
+        <div class="buttons-arena" id="arena">
+          <button id="calm-btn" class="btn-success">አይ፣ ሰላም ነኝ 😊</button>
+          <button id="angry-btn" class="btn-danger">አዎ፣ ተናድጃለሁ 😤</button>
+        </div>
+      </div>
+
+      <!-- እይታ 3፡ "አይ፣ ሰላም ነኝ" ስትነካ ብቻውን ፖፕ-አፕ የሚሆን -->
+      <div id="celebration-box" class="celebration-box s4-view pop-in hidden">
+        <div id="celebration-header">
+          <div class="celebration-icon">✨</div>
+          <h4>ይሄ ነው እሙጡጡዬ ማለት!</h4>
+          <p>ስለፈገግታሽ አመሰግናለሁ። አሁን ደግሞ የዳዊት ጽጌን <strong>"በጣም ነው የምወድሽ"</strong> እየሰማሽ መልካም ጊዜ አሳልፊ!</p>
+        </div>
+
+        <!-- የኮሜንት መላኪያ ሳጥን -->
+        <form id="comment-form" class="comment-form">
+          <textarea 
+            id="comment-input" 
+            rows="3" 
+            placeholder="የምትይኝ ነገር ካለ እዚህ ጋር ጻፊልኝ (ባትጽፊም ምንም ችግር የለውም 😊)"
+            required
+          ></textarea>
+          <button type="submit" id="send-comment-btn" class="btn-comment">መልዕክቱን ላኪ</button>
+        </form>
+
+        <!-- መልዕክቱ ሲላክ ብቻውን ፖፕ-አፕ የሚሆን የሙዚቃ ማጫወቻ -->
+        <div id="comment-sent-msg" class="music-finale-card pop-in hidden">
+          <div class="sent-pill">✓ መልዕክትሽ ደርሶኛል፤ አመሰግናለሁ እሙጡጡዬ</div>
+
+          <div class="player-visual" id="player-visual">
+            <div class="vinyl-wrap">
+              <div class="vinyl-glow"></div>
+              <div class="vinyl-disc">
+                <div class="vinyl-center">
+                  <span class="vinyl-hole"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="player-info">
+              <p class="track-name">በጣም ነው የምወድሽ</p>
+              <p class="track-artist">ዳዊት ጽጌ</p>
+              <div class="wave-bars" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <button type="button" id="player-toggle-btn" class="player-toggle-btn" aria-label="አቁም ወይም አጫውት">
+              <svg id="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+              </svg>
+              <svg id="icon-play" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="player-progress-wrap">
+            <div class="progress-track">
+              <div id="song-progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="time-row">
+              <span id="song-curr-time">0:00</span>
+              <span id="song-dur-time">0:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="letter-photo-modal" class="letter-modal hidden" role="dialog" aria-modal="true">
+  <div class="letter-modal-backdrop" id="close-letter-modal-bg"></div>
+  <div class="letter-modal-card">
+    <div class="letter-modal-head">
+      <span>Dec 21, 23:59 — የመጀመሪያው ደብዳቤ</span>
+      <button type="button" id="close-letter-modal-btn" class="modal-close-btn" aria-label="ዝጋ">✕</button>
+    </div>
+    <div class="letter-modal-body">
+      <img src="assets/first-letter.jpg" alt="የመጀመሪያው ደብዳቤ" class="first-letter-img" />
+    </div>
+  </div>
+</div>
+
+  
+
+  <script src="script.js"></script>
+</body>
 </html>
